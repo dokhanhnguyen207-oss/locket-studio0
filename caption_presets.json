@@ -1,0 +1,2562 @@
+[
+  {
+    "key": "app_em_nho_anhh",
+    "text": "em nhớ anhh",
+    "icon": "🥺",
+    "colors": [
+      "#f9a8d4",
+      "#fbcfe8"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_nho_anh_toi_muc_hoi_phien",
+    "text": "nhớ anh tới mức hơi phiền",
+    "icon": "🥺",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_i_love_you",
+    "text": "i love you",
+    "icon": "💗",
+    "colors": [
+      "#fbcfe8",
+      "#f9a8d4"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_yeu_cuc_dang",
+    "text": "yêu cục dàng",
+    "icon": "🎀",
+    "colors": [
+      "#fef3c7",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_yeu_emmm",
+    "text": "Yeu Emmm",
+    "icon": "💗",
+    "colors": [
+      "#fbcfe8",
+      "#f5d0fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_yeu_anhhh",
+    "text": "Yeu Anhhh",
+    "icon": "🫶",
+    "colors": [
+      "#dbeafe",
+      "#e0e7ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_baby_love",
+    "text": "Baby Love 💖",
+    "icon": "🧸",
+    "colors": [
+      "#ec4899",
+      "#f43f5e"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_muon_duoc_om",
+    "text": "Muốn được ôm",
+    "icon": "🫂",
+    "colors": [
+      "#f9a8d4",
+      "#fbcfe8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_cho_hun_mieng_coi",
+    "text": "cho hun miếng coi",
+    "icon": "😘",
+    "colors": [
+      "#fed7aa",
+      "#fecdd3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_me_anh_hon_me_ngu",
+    "text": "mê anh hơn mê ngủ",
+    "icon": "💤",
+    "colors": [
+      "#e9d5ff",
+      "#ddd6fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_em_be_can_duoc_do",
+    "text": "em bé cần được dỗ",
+    "icon": "🎀",
+    "colors": [
+      "#fbcfe8",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_iu_thi_noi_dung_co_ngai",
+    "text": "iu thì nói, đừng có ngại",
+    "icon": "🤭",
+    "colors": [
+      "#fef08a",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_iu_hong_thi_bao",
+    "text": "iu hong thì bảo",
+    "icon": "🎀",
+    "colors": [
+      "#fda4af",
+      "#fecdd3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_anh_co_thuong_em_thiet_hong",
+    "text": "anh có thương em thiệt hong",
+    "icon": "🥺",
+    "colors": [
+      "#bae6fd",
+      "#e0f2fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_yeu_em_la_nhiem_vu_ca_doi",
+    "text": "yêu em là nhiệm vụ cả đời",
+    "icon": "🫶",
+    "colors": [
+      "#bbf7d0",
+      "#dcfce7"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_crush_nhin_em_mot_cai_la_xong",
+    "text": "crush nhìn em một cái là xong",
+    "icon": "🫠",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_anh_la_ngoai_le_cua_em",
+    "text": "anh là ngoại lệ của em",
+    "icon": "🫶",
+    "colors": [
+      "#a7f3d0",
+      "#ccfbf1"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_dang_ban_tuong_tu",
+    "text": "Đang bận tương tư",
+    "icon": "💭",
+    "colors": [
+      "#1d4ed8",
+      "#0d9488"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_mac_bay_tinh_yeu",
+    "text": "Mắc bẫy tình yêu",
+    "icon": "💘",
+    "colors": [
+      "#fbcfe8",
+      "#fecdd3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_hong_ay_minh_cuoi_nhau_di",
+    "text": "hông ấy mình cưới nhau đi",
+    "icon": "💍",
+    "colors": [
+      "#f5d0fe",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_wedding_time",
+    "text": "Wedding Time!",
+    "icon": "💍",
+    "colors": [
+      "#f9a8d4",
+      "#ec4899"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_dating_time",
+    "text": "Dating Time!",
+    "icon": "💕",
+    "colors": [
+      "#ef4444",
+      "#dc2626"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_tuong_love_hoa_ra_lop",
+    "text": "Tưởng love hoá ra lốp",
+    "icon": "💔",
+    "colors": [
+      "#fda4af",
+      "#fb7185"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_feeling_happy",
+    "text": "Feeling Happy",
+    "icon": "🇻🇳",
+    "colors": [
+      "#f472b6",
+      "#ec4899"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_cho_anh_chut_thoi",
+    "text": "Chờ anh chút thôi",
+    "icon": "❤️",
+    "colors": [
+      "#fed7aa",
+      "#fecdd3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cam_thay_dthw",
+    "text": "Cảm thấy dthw",
+    "icon": "🌷",
+    "colors": [
+      "#f43f5e",
+      "#db2777"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_cutie_pie",
+    "text": "Cutie Pie 🌸",
+    "icon": "🎀",
+    "colors": [
+      "#fbcfe8",
+      "#fce7f3"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_hello_kitty",
+    "text": "Hello Kitty 🐱",
+    "icon": "🌸",
+    "colors": [
+      "#fbcfe8",
+      "#f9a8d4"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ngoan_xinh_iu_cua_ai_day",
+    "text": "ngoan xinh iu của ai đây",
+    "icon": "💗",
+    "colors": [
+      "#f5d0fe",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_xinh_dep_tuyet_voi",
+    "text": "Xinh đẹp tuyệt vời",
+    "icon": "💅",
+    "colors": [
+      "#ec4899",
+      "#6366f1"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_hom_nay_cung_slay",
+    "text": "hôm nay cũng slay",
+    "icon": "✨",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_tinh_hoa_hoi_tu",
+    "text": "Tinh hoa hội tụ",
+    "icon": "🪄",
+    "colors": [
+      "#facc15",
+      "#f59e0b"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_xinh_gai_an_phim_1",
+    "text": "Xinh gái ấn phím 1",
+    "icon": "💅",
+    "colors": [
+      "#fb7185",
+      "#f43f5e"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_xinh_la_mot_loai_tai_nang",
+    "text": "xinh là một loại tài năng",
+    "icon": "🎀",
+    "colors": [
+      "#fbcfe8",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_dep_trai_co_gi_sai",
+    "text": "Đẹp trai có gì sai",
+    "icon": "😎",
+    "colors": [
+      "#f59e0b",
+      "#ea580c"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_dep_khong_can_ly_do",
+    "text": "đẹp không cần lý do",
+    "icon": "🪞",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cha_nay_tu_luyen_ghe",
+    "text": "Cha này tự luyến ghê",
+    "icon": "🪞",
+    "colors": [
+      "#bae6fd",
+      "#fbcfe8"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_phu_tinh_khong_phu_ban",
+    "text": "Phụ tình không phụ bản",
+    "icon": "🕶️",
+    "colors": [
+      "#7c3aed",
+      "#5b21b6"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_main_character_cua_cuoc_doi",
+    "text": "main character của cuộc đời mình",
+    "icon": "🎬",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_vibe_nay_ko_phai_ai_cung_co",
+    "text": "vibe này ko phải ai cũng có",
+    "icon": "🪩",
+    "colors": [
+      "#bae6fd",
+      "#a7f3d0"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_khong_hoan_hao_nhung_co_khi_chat",
+    "text": "không hoàn hảo nhưng có khí chất",
+    "icon": "😎",
+    "colors": [
+      "#fed7aa",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_sieu_cap_ba_khi",
+    "text": "siêu cấp bá khí",
+    "icon": "🐉",
+    "colors": [
+      "#e11d48",
+      "#be123c"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_bung_no",
+    "text": "Bùng nổ",
+    "icon": "💥",
+    "colors": [
+      "#f97316",
+      "#facc15"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ba_khi_ngang_nguoc",
+    "text": "bá khí ngang ngược",
+    "icon": "😎",
+    "colors": [
+      "#cbd5e1",
+      "#e0e7ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_du_ba_khi_chua",
+    "text": "Đủ bá khí chưa?",
+    "icon": "👑",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_oach_xa_lach",
+    "text": "oách xà lách",
+    "icon": "🥬",
+    "colors": [
+      "#10b981",
+      "#059669"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_cung_cung_di",
+    "text": "Cũng cứng đi",
+    "icon": "🚀",
+    "colors": [
+      "#fb923c",
+      "#f97316"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ra_duong_ne_moi_anh",
+    "text": "Ra đường nể mỗi anh",
+    "icon": "🕶️",
+    "colors": [
+      "#e2e8f0",
+      "#f8fafc"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_nhin_la_biet_uy_tin",
+    "text": "Nhìn là biết uy tín",
+    "icon": "👌",
+    "colors": [
+      "#0369a1",
+      "#1e3a8a"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_flex_den_hoi_tho_cuoi",
+    "text": "Flex đến hơi thở cuối",
+    "icon": "💎",
+    "colors": [
+      "#6ee7b7",
+      "#34d399"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_tui_khong_hon_thua_tui_hon_han",
+    "text": "tui không hơn thua, tui hơn hẳn",
+    "icon": "😎",
+    "colors": [
+      "#dc2626",
+      "#f87171"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_tui_khong_hon_ai_tui_hon_hom_qua",
+    "text": "tui không hơn ai, tui hơn hôm qua",
+    "icon": "🫶",
+    "colors": [
+      "#d1fae5",
+      "#fef3c7"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_khong_phai_gu_cua_tat_ca",
+    "text": "không phải gu của tất cả, may quá",
+    "icon": "💅",
+    "colors": [
+      "#fed7aa",
+      "#fbcfe8"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ua_tuong_minh_quan_trong_lam_ha",
+    "text": "ủa tưởng mình quan trọng lắm hả",
+    "icon": "💅",
+    "colors": [
+      "#c4b5fd",
+      "#a78bfa"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_cai_net_ky_ghe",
+    "text": "cái nết kỳ ghê",
+    "icon": "😒",
+    "colors": [
+      "#bef264",
+      "#a3e635"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_bogo_sipeo",
+    "text": "보고 싶어 🥺",
+    "icon": "🥺",
+    "colors": [
+      "#bfdbfe",
+      "#c4b5fd"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_party_time",
+    "text": "Party Time!",
+    "icon": "🪩",
+    "colors": [
+      "#67e8f9",
+      "#bef264"
+    ],
+    "text_color": "#0f172a"
+  },
+  {
+    "key": "app_miss_you",
+    "text": "Miss you",
+    "icon": "🥰",
+    "colors": [
+      "#ef4444",
+      "#dc2626"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ootd",
+    "text": "OOTD",
+    "icon": "🕶️",
+    "colors": [
+      "#f8fafc",
+      "#e2e8f0"
+    ],
+    "text_color": "#18181b"
+  },
+  {
+    "key": "app_khanhnguyen07",
+    "text": "khanhnguyen07",
+    "icon": "🏔️",
+    "colors": [
+      "#a7f3d0",
+      "#ddd6fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cu_ngua",
+    "text": "Cu 🐎",
+    "icon": "🐎",
+    "colors": [
+      "#fef08a",
+      "#fbcfe8"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_tuat",
+    "text": "Tuất",
+    "icon": "🐕",
+    "colors": [
+      "#78350f",
+      "#b45309"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_snake_vibes",
+    "text": "Snake Vibes",
+    "icon": "🐍",
+    "colors": [
+      "#22c55e",
+      "#15803d"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_du_an_ma",
+    "text": "dự án ma",
+    "icon": "👻",
+    "colors": [
+      "#334155",
+      "#1e293b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_toi_yeu_viet_nam",
+    "text": "Tôi yêu Việt Nam",
+    "icon": "🤍",
+    "colors": [
+      "#dc2626",
+      "#991b1b"
+    ],
+    "text_color": "#facc15"
+  },
+  {
+    "key": "app_mot_ngay_rat_chill",
+    "text": "Một ngày rất chill",
+    "icon": "🍀",
+    "colors": [
+      "#92400e",
+      "#d97706"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ghet_dua_kia_ghe",
+    "text": "ghét đứa kia ghê 😒",
+    "icon": "😒",
+    "colors": [
+      "#64748b",
+      "#94a3b8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_khong_ghet_chi_khong_ua",
+    "text": "không ghét, chỉ không ưa",
+    "icon": "😒",
+    "colors": [
+      "#fbbf24",
+      "#fcd34d"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_toi_song_the_day",
+    "text": "Tôi sống thế đấy",
+    "icon": "😎",
+    "colors": [
+      "#374151",
+      "#4b5563"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_che_manh",
+    "text": "Chê mạnh",
+    "icon": "👎",
+    "colors": [
+      "#f97316",
+      "#eab308"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_chua_du_wow",
+    "text": "Chưa đủ wow",
+    "icon": "🎀",
+    "colors": [
+      "#fbcfe8",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_roi_let_luon",
+    "text": "rồi lét luôn",
+    "icon": "💅",
+    "colors": [
+      "#f5d0fe",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_roi_gay_luon",
+    "text": "rồi gay luôn",
+    "icon": "🌈",
+    "colors": [
+      "#3b82f6",
+      "#ec4899"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_dang_truc_tiep",
+    "text": "ĐANG TRỰC TIẾP",
+    "icon": "🔴",
+    "colors": [
+      "#292524",
+      "#1c1917"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ae_san_san",
+    "text": "ae sãn sàn",
+    "icon": "🚀",
+    "colors": [
+      "#ccfbf1",
+      "#e0f2fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ae_tao_ma_cao",
+    "text": "ae tao ma cao",
+    "icon": "✈️",
+    "colors": [
+      "#e0e7ff",
+      "#ede9fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_quay_rua_fen",
+    "text": "quậy rứa fen",
+    "icon": "🎉",
+    "colors": [
+      "#dcfce7",
+      "#ecfccb"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cung_fomo_theo",
+    "text": "cũng fomo theo =))",
+    "icon": "👀",
+    "colors": [
+      "#f3e8ff",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_the_ma_lai_hay",
+    "text": "thế mà lại hay",
+    "icon": "💡",
+    "colors": [
+      "#e0e7ff",
+      "#ede9fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_10_diem_khong_co_nhung",
+    "text": "10 điểm không có nhưng",
+    "icon": "🏆",
+    "colors": [
+      "#fed7aa",
+      "#fef3c7"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_co_tai_ghe_tai_lanh",
+    "text": "có tài ghê, tài lanh",
+    "icon": "👑",
+    "colors": [
+      "#fde68a",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_noi_it_thoi_lam_nhieu_len",
+    "text": "nói ít thôi, làm nhiều lên",
+    "icon": "🎯",
+    "colors": [
+      "#dcfce7",
+      "#d1fae5"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_quyet_k_de_mat_chuoi",
+    "text": "quyết k để mất chuỗi :))",
+    "icon": "🔥",
+    "colors": [
+      "#d9f99d",
+      "#dcfce7"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_tru_diem_aura",
+    "text": "trừ điểm aura",
+    "icon": "📉",
+    "colors": [
+      "#ede9fe",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cuoi_vcl_m_oi",
+    "text": "Cười vcl m oi",
+    "icon": "😂",
+    "colors": [
+      "#facc15",
+      "#eab308"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cuoi_xiu",
+    "text": "Cười xỉu",
+    "icon": "😎",
+    "colors": [
+      "#fbbf24",
+      "#f59e0b"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_luon_vui_tuoi",
+    "text": "Luôn vui tươi",
+    "icon": "🤡",
+    "colors": [
+      "#38bdf8",
+      "#0284c7"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_nau_xoi",
+    "text": "Nấu xói",
+    "icon": "🙀",
+    "colors": [
+      "#d9f99d",
+      "#bef264"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_con_vien_la_lan",
+    "text": "côn viên lá làn",
+    "icon": "🍂",
+    "colors": [
+      "#dcfce7",
+      "#d9f99d"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_gian_dang_iu_hong",
+    "text": "Gián đáng iu hong",
+    "icon": "🪳",
+    "colors": [
+      "#d1fae5",
+      "#fef08a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_am_cha_hui_ba_cha_hom",
+    "text": "ăm chã húi, bà chã hơm",
+    "icon": "🎀",
+    "colors": [
+      "#fbcfe8",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_hong_drama",
+    "text": "Hóng drama",
+    "icon": "🍿",
+    "colors": [
+      "#9333ea",
+      "#ea580c"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ke_chuyen_nghe_choi",
+    "text": "Kể chuyện nghe chơi",
+    "icon": "🍿",
+    "colors": [
+      "#a855f7",
+      "#be185d"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_than_ai_nay_lo_drama_ai_nay_hong",
+    "text": "thân ai nấy lo, drama ai nấy hóng",
+    "icon": "🍿",
+    "colors": [
+      "#fed7aa",
+      "#fef3c7"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_check_var_lien",
+    "text": "Check VAR liền",
+    "icon": "📺",
+    "colors": [
+      "#10b981",
+      "#059669"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_co_bien_co_bien",
+    "text": "Có biến có biến",
+    "icon": "🚨",
+    "colors": [
+      "#f97316",
+      "#f59e0b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_so_ho_la_bao",
+    "text": "sơ hở là báo",
+    "icon": "🚨",
+    "colors": [
+      "#fecdd3",
+      "#ffe4e6"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_bot_bao_gium_cai",
+    "text": "bớt báo giùm cái",
+    "icon": "🚨",
+    "colors": [
+      "#cbd5e1",
+      "#e0f2fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ai_so_thi_di_ve",
+    "text": "ai sợ thì đi về",
+    "icon": "🏃",
+    "colors": [
+      "#ea580c",
+      "#dc2626"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_chay_ngay_di",
+    "text": "Chạy ngay đi",
+    "icon": "🏃💨",
+    "colors": [
+      "#dc2626",
+      "#be123c"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_len_chua_khong_biet_lay_ai",
+    "text": "🥺 lên chùa không biết lạy ai",
+    "icon": "🙏",
+    "colors": [
+      "#f3e8ff",
+      "#f8fafc"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_dam_nhau_khong",
+    "text": "đấm nhau không",
+    "icon": "🥊",
+    "colors": [
+      "#ef4444",
+      "#dc2626"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_hao_han",
+    "text": "Hảo hán",
+    "icon": "🗡️",
+    "colors": [
+      "#451a03",
+      "#b45309"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_mong_ton_hoa_sen_thay_canh_nay",
+    "text": "Mong tôn hoa sen thấy cảnh này",
+    "icon": "🪷",
+    "colors": [
+      "#f5d0fe",
+      "#fbcfe8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_con_cai_nit",
+    "text": "còn cái nịt",
+    "icon": "🧶",
+    "colors": [
+      "#a8a29e",
+      "#d6d3d1"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_minh_la_lop",
+    "text": "Mình là lốp",
+    "icon": "🛞",
+    "colors": [
+      "#1e293b",
+      "#334155"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_hay_ra_de_qua_a",
+    "text": "Hay ra dẻ quá à!",
+    "icon": "🥺",
+    "colors": [
+      "#fef08a",
+      "#a5f3fc"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_mac_co_qua_hai_oi",
+    "text": "Mắc cỡ quá hai ơi",
+    "icon": "😭",
+    "colors": [
+      "#fdba74",
+      "#fbcfe8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_than_chua_ma_don",
+    "text": "Thân chưa mà dỡn",
+    "icon": "😒",
+    "colors": [
+      "#334155",
+      "#475569"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ua_roi_ai_muon",
+    "text": "ủa rồi ai mượn?",
+    "icon": "🤨",
+    "colors": [
+      "#f97316",
+      "#fbbf24"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_co_ra_dai_khong",
+    "text": "có ra dại không",
+    "icon": "😭",
+    "colors": [
+      "#fb7185",
+      "#fda4af"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_phu_huynh_dung_xem",
+    "text": "Phụ huynh đừng xem",
+    "icon": "🙈",
+    "colors": [
+      "#e11d48",
+      "#fb7185"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_khong_van_de_gi_luon",
+    "text": "Không vấn đề gì luôn",
+    "icon": "👌",
+    "colors": [
+      "#14b8a6",
+      "#5eead4"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_xin_vinh_biet_cu",
+    "text": "Xin vĩnh biệt cụ",
+    "icon": "🕯️",
+    "colors": [
+      "#27272a",
+      "#18181b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_et_o_et",
+    "text": "ét ô ét",
+    "icon": "🆘",
+    "colors": [
+      "#fed7aa",
+      "#ffedd5"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_nao_khong_treu_ban",
+    "text": "nào không trêu bạn",
+    "icon": "✋",
+    "colors": [
+      "#e0f2fe",
+      "#f1f5f9"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_than_chua_ma_gion",
+    "text": "thân chưa mà giỡn 🤨",
+    "icon": "🤚",
+    "colors": [
+      "#e7e5e4",
+      "#f5f5f4"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_an_noi_xa_lo",
+    "text": "ăn nói xà lơ 🤡",
+    "icon": "🤡",
+    "colors": [
+      "#ffe4e6",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_toi_tuong_ai_cung_co_chu_taa",
+    "text": "tôi tưởng ai cũng có chứ taa 🪄",
+    "icon": "💅",
+    "colors": [
+      "#fed7aa",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ve_ke_kh_ai_tin",
+    "text": "về kể kh ai tin :))",
+    "icon": "🤭",
+    "colors": [
+      "#f3e8ff",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ban_minh_nhung_he_dieu_hanh_la",
+    "text": "bạn mình nhưng hệ điều hành lạ",
+    "icon": "🤨",
+    "colors": [
+      "#6ee7b7",
+      "#99f6e4"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ai_roi_cung_khac_rieng_ban_thi",
+    "text": "ai rồi cũng khác, riêng bạn thì khác người",
+    "icon": "🤡",
+    "colors": [
+      "#4b5563",
+      "#9ca3af"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_tuong_gi_hoa_ra_tuong_tuong",
+    "text": "tưởng gì, hóa ra tưởng tượng",
+    "icon": "🤡",
+    "colors": [
+      "#93c5fd",
+      "#bfdbfe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_be_hong_co_sai_tai_doi_sai",
+    "text": "bé hông có sai, tại đời sai",
+    "icon": "😌",
+    "colors": [
+      "#fbcfe8",
+      "#ffe4e6"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_song_sao_cho_vua_long_thien_ha",
+    "text": "sống sao cho vừa lòng thiên hạ",
+    "icon": "😌",
+    "colors": [
+      "#fbbf24",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_boc_trung_sit_rit",
+    "text": "Bóc trúng sít rịt",
+    "icon": "🎁",
+    "colors": [
+      "#7e22ce",
+      "#9333ea"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_hen_lam_moi_xui_duoc_vay_a",
+    "text": "Hên lắm mới xui được vậy á",
+    "icon": "😅",
+    "colors": [
+      "#0d9488",
+      "#06b6d4"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_giam_suc_manh_con_tuong",
+    "text": "Giảm sức mạnh con tướng",
+    "icon": "🎮",
+    "colors": [
+      "#10b981",
+      "#34d399"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_mac_co_qua_m_oi",
+    "text": "mắc cỡ quá m ơi :))",
+    "icon": "🥺",
+    "colors": [
+      "#f3e8ff",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_i_love_lap_xuong",
+    "text": "i love lạp xưởng ❤️❤️❤️",
+    "icon": "🩷",
+    "colors": [
+      "#ffe4e6",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_bat_on_that_su",
+    "text": "Bất ổn thật sự",
+    "icon": "🫠",
+    "colors": [
+      "#65a30d",
+      "#84cc16"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_nay_la_het_cuu",
+    "text": "Này là hết cứu",
+    "icon": "⚡",
+    "colors": [
+      "#334155",
+      "#475569"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_het_cuu_thiet_chu",
+    "text": "hết cứu thiệt chứ",
+    "icon": "🫠",
+    "colors": [
+      "#e0e7ff",
+      "#ede9fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_toi_cong_chuyen_nua_roi",
+    "text": "tới công chuyện nữa rồi",
+    "icon": "💀",
+    "colors": [
+      "#fed7aa",
+      "#fbcfe8"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_toang_that_roi",
+    "text": "Toang thật rồi",
+    "icon": "🐉",
+    "colors": [
+      "#dc2626",
+      "#ef4444"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_toi_roi_toi_roi",
+    "text": "Tới rồi tới rồi",
+    "icon": "❗",
+    "colors": [
+      "#ea580c",
+      "#f59e0b"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_goi_xong_lun_a",
+    "text": "gòi xong lun á",
+    "icon": "😭",
+    "colors": [
+      "#fecdd3",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_xiu_ngang_xiu_doc",
+    "text": "xĩu ngang xĩu dọc",
+    "icon": "💀",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_guc_nga",
+    "text": "Gục ngã",
+    "icon": "📉",
+    "colors": [
+      "#6b21a8",
+      "#9d174d"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_bat_luc",
+    "text": "Bất lực",
+    "icon": "🏳️",
+    "colors": [
+      "#1e40af",
+      "#0284c7"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_rot_nuoc_mat",
+    "text": "Rớt nước mắt",
+    "icon": "😭",
+    "colors": [
+      "#0284c7",
+      "#1e1b4b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_tien_dinh",
+    "text": "Tiền đình",
+    "icon": "🌪️",
+    "colors": [
+      "#fb7185",
+      "#f43f5e"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_nao_dang_bao_tri",
+    "text": "não đang bảo trì",
+    "icon": "🧠",
+    "colors": [
+      "#d1fae5",
+      "#e0f2fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_overthinking_vai_chuong",
+    "text": "Overthinking vai chưởng",
+    "icon": "🤯",
+    "colors": [
+      "#1e3a8a",
+      "#0d9488"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_tram_cam_nhe",
+    "text": "Trầm cảm nhẹ",
+    "icon": "🫠",
+    "colors": [
+      "#27272a",
+      "#3f3f46"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_khong_cam_xuc",
+    "text": "Không cảm xúc",
+    "icon": "🗿",
+    "colors": [
+      "#18181b",
+      "#27272a"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_mieng_cuoi_nhung_long_thi_khoc",
+    "text": "miệng cười nhưng lòng thì khóc",
+    "icon": "🙂",
+    "colors": [
+      "#cbd5e1",
+      "#e0f2fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_hom_nay_toi_buon",
+    "text": "hôm nay tôi buồn",
+    "icon": "🥀",
+    "colors": [
+      "#1e293b",
+      "#0f172a"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_dem_nay_ai_om_noi_buon",
+    "text": "đêm nay ai ôm nỗi buồn",
+    "icon": "🌙",
+    "colors": [
+      "#1e3a8a",
+      "#64748b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_em_on_on_ap_luc",
+    "text": "em ổn, ổn áp lực",
+    "icon": "🥲",
+    "colors": [
+      "#fbbf24",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_thoi_thi_minh_lai_mot_minh",
+    "text": "thôi thì mình lại một mình",
+    "icon": "🫂",
+    "colors": [
+      "#e2e8f0",
+      "#ede9fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_tui_la_nan_nhan",
+    "text": "tui là nạn nhân",
+    "icon": "🥺",
+    "colors": [
+      "#fce7f3",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_oi_ai_cuu_tui",
+    "text": "òi ai cứu tui",
+    "icon": "🆘",
+    "colors": [
+      "#ffe4e6",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_song_gio_phu_doi_trai",
+    "text": "Sóng gió phủ đời trai",
+    "icon": "🌪️",
+    "colors": [
+      "#4c1d95",
+      "#701a75"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_thuong_nguoi_khong_thuong_minh",
+    "text": "thương người không thương mình",
+    "icon": "💔",
+    "colors": [
+      "#f3e8ff",
+      "#fbcfe8"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_lai_tu_minh_da_tinh",
+    "text": "lại tự mình đa tình",
+    "icon": "🫠",
+    "colors": [
+      "#93c5fd",
+      "#f9a8d4"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_chac_tai_minh_khong_du_tot",
+    "text": "chắc tại mình không đủ tốt",
+    "icon": "🌦️",
+    "colors": [
+      "#e2e8f0",
+      "#ede9fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_mot_chut_hy_vong_mot_dong_that_vong",
+    "text": "một chút hy vọng, một đống thất vọng",
+    "icon": "🥀",
+    "colors": [
+      "#fda4af",
+      "#be123c"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_het_duyen_hay_het_thuong",
+    "text": "hết duyên hay hết thương?",
+    "icon": "💭",
+    "colors": [
+      "#64748b",
+      "#94a3b8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_nguoi_vui_co_nho_nguoi_buon_khong",
+    "text": "người vui có nhớ người buồn không",
+    "icon": "🩶",
+    "colors": [
+      "#9ca3af",
+      "#6b7280"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_da_xem_chua_rep_da_dau",
+    "text": "đã xem, chưa rep, đã đau",
+    "icon": "📱",
+    "colors": [
+      "#3b82f6",
+      "#93c5fd"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_dung_im_lang_voi_em_ma",
+    "text": "đừng im lặng với em mà",
+    "icon": "🥺",
+    "colors": [
+      "#fda4af",
+      "#fecdd3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_nho_thi_nho_quay_lai_thi_thoi",
+    "text": "nhớ thì nhớ, quay lại thì thôi",
+    "icon": "🙂",
+    "colors": [
+      "#fde047",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_em_hong_co_doi_em_chi_buon",
+    "text": "em hong có dỗi, em chỉ buồn",
+    "icon": "🥲",
+    "colors": [
+      "#a3e635",
+      "#bef264"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_doi_roi",
+    "text": "Dỗi rồi",
+    "icon": "😤",
+    "colors": [
+      "#fb7185",
+      "#fdba74"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_thui_mu_dung_co_choc_be",
+    "text": "thui mừ đừng có chọc bé",
+    "icon": "🥺",
+    "colors": [
+      "#f3e8ff",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_dung_co_lam_be_quao",
+    "text": "đừng có làm bé quạo",
+    "icon": "😾",
+    "colors": [
+      "#fdba74",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_xin_lui_duoc_chua",
+    "text": "Xin lũi được chưa",
+    "icon": "🥺",
+    "colors": [
+      "#fed7aa",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_bic_goi_kho_lem",
+    "text": "bíc gòi khổ lém",
+    "icon": "🥲",
+    "colors": [
+      "#fdba74",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_hong_be_oi",
+    "text": "hong bé ơi",
+    "icon": "🥺",
+    "colors": [
+      "#a7f3d0",
+      "#d1fae5"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_y_la_met_a",
+    "text": "ý là mệt á 🥲",
+    "icon": "☁️",
+    "colors": [
+      "#e2e8f0",
+      "#f1f5f9"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_lai_mot_minh_nay",
+    "text": "lại một mình nầy",
+    "icon": "🥲",
+    "colors": [
+      "#e0e7ff",
+      "#ede9fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_alone_cry",
+    "text": "alone 😭",
+    "icon": "🌙",
+    "colors": [
+      "#ede9fe",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_locket_xac_nhan_ban_cutii",
+    "text": "Locket xác nhận bạn cutii",
+    "icon": "☑️",
+    "colors": [
+      "#0284c7",
+      "#0ea5e9"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_locket_xac_nhan_ban_xjnh_gai",
+    "text": "Locket xác nhận bạn xjnh gái",
+    "icon": "☑️",
+    "colors": [
+      "#facc15",
+      "#eab308"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_locket_xac_nhan_ban_dep_chai",
+    "text": "Locket xác nhận bạn đẹp chai",
+    "icon": "☑️",
+    "colors": [
+      "#2563eb",
+      "#1d4ed8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_locket_xac_nhan_ban_dangiu",
+    "text": "Locket xác nhận bạn dangiu",
+    "icon": "☑️",
+    "colors": [
+      "#f43f5e",
+      "#ec4899"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_da_xac_minh_ban_la_gai_dep",
+    "text": "Đã xác minh bạn là gái đẹp",
+    "icon": "☑️",
+    "colors": [
+      "#f472b6",
+      "#fb7185"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_da_xac_minh_ban_la_trai_dep",
+    "text": "Đã xác minh bạn là trai đẹp",
+    "icon": "☑️",
+    "colors": [
+      "#3b82f6",
+      "#2563eb"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_da_xac_nhan_ban_la_be_ngoan",
+    "text": "Đã xác nhận bạn là bé ngoan",
+    "icon": "☑️",
+    "colors": [
+      "#f9a8d4",
+      "#fbcfe8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_locket_tuyen_duong_ban_cute",
+    "text": "Locket tuyên dương bạn cute",
+    "icon": "☑️",
+    "colors": [
+      "#be185d",
+      "#9d174d"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_offline_de_hoi_sinh",
+    "text": "offline để hồi sinh",
+    "icon": "💤",
+    "colors": [
+      "#134e4a",
+      "#99f6e4"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_xin_moii",
+    "text": "xin mờii",
+    "icon": "👋",
+    "colors": [
+      "#e9d5ff",
+      "#f3e8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_he_lo_ca_nha_iu",
+    "text": "hé lô cả nhà iu",
+    "icon": "💗",
+    "colors": [
+      "#f3e8ff",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ca_nha_thay_em_cute_hong_a",
+    "text": "cả nhà thấy em cute hong ạ",
+    "icon": "☺️",
+    "colors": [
+      "#fed7aa",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_com_nuoc_gi_chua_nguoi_dep",
+    "text": "cơm nước gì chưa người đẹp",
+    "icon": "🍚",
+    "colors": [
+      "#ffedd5",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_an_nho",
+    "text": "ăn nhó",
+    "icon": "🍜",
+    "colors": [
+      "#fed7aa",
+      "#fecdd3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_chup_moi_cho_an",
+    "text": "chụp mới cho ăn",
+    "icon": "📷",
+    "colors": [
+      "#ffedd5",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_nham_nham",
+    "text": "nhăm nhăm",
+    "icon": "🎂",
+    "colors": [
+      "#fed7aa",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_lanh_thay_me",
+    "text": "lạnh thấy mẹ 🥶",
+    "icon": "❄️",
+    "colors": [
+      "#e0f2fe",
+      "#bae6fd"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_chilling_time",
+    "text": "Chilling Time!",
+    "icon": "🌴",
+    "colors": [
+      "#9d8189",
+      "#f4acb7"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_happy_graduation_day",
+    "text": "Happy Graduation Day!",
+    "icon": "🎓",
+    "colors": [
+      "#1e3a8a",
+      "#1e40af"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_bien_oiiii",
+    "text": "Biển ơiiii",
+    "icon": "🌊",
+    "colors": [
+      "#67e8f9",
+      "#a7f3d0"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_hoi_chieu_troi_mua",
+    "text": "Hồi chiều trời mưa...",
+    "icon": "🌧️",
+    "colors": [
+      "#334155",
+      "#475569"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_rainy_day",
+    "text": "Rainy Day ☕🌧️",
+    "icon": "☕",
+    "colors": [
+      "#78350f",
+      "#94a3b8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_cam_lanh",
+    "text": "Cảm lạnh",
+    "icon": "🤧",
+    "colors": [
+      "#22d3ee",
+      "#06b6d4"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_nhin_bau_troi_mau_da_ly_huong",
+    "text": "nhìn bầu trời màu dạ lý hương",
+    "icon": "☁️",
+    "colors": [
+      "#c4b5fd",
+      "#ddd6fe"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_night_vibes",
+    "text": "Night Vibes 🌌",
+    "icon": "🪐",
+    "colors": [
+      "#c4b5fd",
+      "#ddd6fe"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ngu_ngon",
+    "text": "Ngủ ngon",
+    "icon": "💤",
+    "colors": [
+      "#1e1b4b",
+      "#312e81"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_sweet_dream",
+    "text": "Sweet Dream 🏙️",
+    "icon": "☁️",
+    "colors": [
+      "#dbeafe",
+      "#bfdbfe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_nhiem_vu_he_thong_di_ngu",
+    "text": "nhiệm vụ hệ thống: đi ngủ",
+    "icon": "🫡",
+    "colors": [
+      "#3b82f6",
+      "#6366f1"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_da_den_luc_tat_nguon",
+    "text": "đã đến lúc tắt nguồn",
+    "icon": "😴",
+    "colors": [
+      "#60a5fa",
+      "#818cf8"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_nao_nghi_lam_tay_van_online",
+    "text": "não nghỉ làm, tay vẫn online",
+    "icon": "🤡",
+    "colors": [
+      "#f59e0b",
+      "#fcd34d"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_buon_ngu_nhung_chua_chiu_ngu",
+    "text": "buồn ngủ nhưng chưa chịu ngủ",
+    "icon": "🫠",
+    "colors": [
+      "#a855f7",
+      "#d8b4fe"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_canh_bao_pin_nguoi_dung_con_1",
+    "text": "cảnh báo: pin người dùng còn 1%",
+    "icon": "🚨",
+    "colors": [
+      "#ef4444",
+      "#f59e0b"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_nhiem_vu_hom_nay_nam_im",
+    "text": "nhiệm vụ hôm nay: nằm im",
+    "icon": "🛌",
+    "colors": [
+      "#2dd4bf",
+      "#bef264"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_mai_tinh_nay_ngu",
+    "text": "mai tính, nay ngủ",
+    "icon": "💀",
+    "colors": [
+      "#374151",
+      "#6b7280"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_matcha_latte",
+    "text": "Matcha Latte 🍵",
+    "icon": "🍵",
+    "colors": [
+      "#86efac",
+      "#bbf7d0"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_mixue_time",
+    "text": "Mixue Time!",
+    "icon": "🍦",
+    "colors": [
+      "#fef3c7",
+      "#fce7f3"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_tien_khong_mua_duoc_tat_ca",
+    "text": "tiền không mua được tất cả, nhưng mua được trà sữa",
+    "icon": "🧋",
+    "colors": [
+      "#fef3c7",
+      "#fde68a"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_an_com_chua",
+    "text": "Ăn cơm chưa?",
+    "icon": "🍽️",
+    "colors": [
+      "#f97316",
+      "#fb923c"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_dinner_time",
+    "text": "Dinner Time!",
+    "icon": "🍽️",
+    "colors": [
+      "#fda4af",
+      "#fecdd3"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_di_choi_khong",
+    "text": "Đi chơi không?",
+    "icon": "✈️",
+    "colors": [
+      "#e11d48",
+      "#be185d"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_tuyet_voi_uong_nao",
+    "text": "tuyệt vời, uống nào!",
+    "icon": "🥂",
+    "colors": [
+      "#fef3c7",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_shopping_time",
+    "text": "Shopping Time!",
+    "icon": "🛍️",
+    "colors": [
+      "#e0f2fe",
+      "#f1f5f9"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_kiem_tra_nhan_pham",
+    "text": "Kiểm tra nhân phẩm",
+    "icon": "🎲",
+    "colors": [
+      "#4c1d95",
+      "#d8b4fe"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_gac_buon_ngu",
+    "text": "gấc buồn ngủ",
+    "icon": "💤",
+    "colors": [
+      "#dbeafe",
+      "#e0e7ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_ngay_moi_vui_ve",
+    "text": "Ngày mới vui vẻ",
+    "icon": "☀️",
+    "colors": [
+      "#facc15",
+      "#fde047"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_coffee_time",
+    "text": "Coffee Time!",
+    "icon": "☕",
+    "colors": [
+      "#451a03",
+      "#78350f"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_luoi_hoc_quaa",
+    "text": "lười học quáa",
+    "icon": "📚",
+    "colors": [
+      "#f3e8ff",
+      "#fae8ff"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cong_1_may_bi_deadline_di",
+    "text": "+1 máy bị deadline dí 🏃‍♂️💨",
+    "icon": "🏃",
+    "colors": [
+      "#ffedd5",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_chay_vi",
+    "text": "cháy ví",
+    "icon": "💸",
+    "colors": [
+      "#fed7aa",
+      "#ffedd5"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_het_tien_vi_cai_nay",
+    "text": "hết tiền vì cái này =))",
+    "icon": "👛",
+    "colors": [
+      "#fce7f3",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_can_nap_cafein_gap",
+    "text": "Cần nạp cafein gấp",
+    "icon": "☕",
+    "colors": [
+      "#134e4a",
+      "#1e293b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_tien_dau_ma_tieu",
+    "text": "Tiền đâu mà tiêu",
+    "icon": "💸",
+    "colors": [
+      "#10b981",
+      "#34d399"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_luc_nao_co_tien_thi_moi_di_a",
+    "text": "Lúc nào có tiền thì mới đi á",
+    "icon": "💸",
+    "colors": [
+      "#134e4a",
+      "#1e293b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_doc_so_tai_khoan",
+    "text": "đọc số tài khoản",
+    "icon": "💳",
+    "colors": [
+      "#0ea5e9",
+      "#0284c7"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_co_tien_lam_phien_thien_ha",
+    "text": "Có tiền làm phiền thiên hạ",
+    "icon": "💰",
+    "colors": [
+      "#fde68a",
+      "#fef3c7"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_co_tien_thi_noi_chuyen_tiep",
+    "text": "có tiền thì nói chuyện tiếp",
+    "icon": "💸",
+    "colors": [
+      "#059669",
+      "#34d399"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_doc_lap_tai_chinh_doc_than_tinh_cam",
+    "text": "độc lập tài chính, độc thân tình cảm",
+    "icon": "💰",
+    "colors": [
+      "#ecfccb",
+      "#fef3c7"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_cu_tu_tu_khoai_se_nhu",
+    "text": "Cứ từ từ khoai sẽ nhừ",
+    "icon": "🥔",
+    "colors": [
+      "#65a30d",
+      "#84cc16"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_deadline_di_tut_quan",
+    "text": "Deadline dí tụt quần",
+    "icon": "🔥",
+    "colors": [
+      "#dc2626",
+      "#991b1b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_doi_cho_gi_nhan_nay_tru_deadline",
+    "text": "đời cho gì nhận nấy, trừ deadline",
+    "icon": "📚",
+    "colors": [
+      "#ffedd5",
+      "#fed7aa"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_di_lam_vi_dam_me",
+    "text": "Đi làm vì đam mê",
+    "icon": "🤡",
+    "colors": [
+      "#f59e0b",
+      "#ea580c"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_ca_o_ran_doc",
+    "text": "Cả ổ rắn độc",
+    "icon": "🐍",
+    "colors": [
+      "#15803d",
+      "#166534"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_halloween",
+    "text": "Halloween",
+    "icon": "🎃",
+    "colors": [
+      "#7c2d12",
+      "#c2410c"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_hello_autumn",
+    "text": "Hello Autumn",
+    "icon": "🍂",
+    "colors": [
+      "#fcd34d",
+      "#d97706"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_hello_winter",
+    "text": "Hello Winter",
+    "icon": "❄️",
+    "colors": [
+      "#e0f2fe",
+      "#7dd3fc"
+    ],
+    "text_color": "#1e293b"
+  },
+  {
+    "key": "app_viet_nam",
+    "text": "VIET NAM",
+    "icon": "🇻🇳",
+    "colors": [
+      "#dc2626",
+      "#f59e0b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_i_voted",
+    "text": "I voted!",
+    "icon": "🗳️",
+    "colors": [
+      "#f1f5f9",
+      "#cbd5e1"
+    ],
+    "text_color": "#0f172a"
+  },
+  {
+    "key": "app_diwali",
+    "text": "Diwali",
+    "icon": "🪔",
+    "colors": [
+      "#fdba74",
+      "#f97316"
+    ],
+    "text_color": "#1e1b4b"
+  },
+  {
+    "key": "app_thank_you_veterans",
+    "text": "Thank You Veterans",
+    "icon": "🇺🇸",
+    "colors": [
+      "#f8fafc",
+      "#e2e8f0"
+    ],
+    "text_color": "#1e3a8a"
+  },
+  {
+    "key": "app_happy_thanksgiving",
+    "text": "Happy Thanksgiving!",
+    "icon": "🦃",
+    "colors": [
+      "#d6d3d1",
+      "#92400e"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_black_friday",
+    "text": "Black Friday",
+    "icon": "🛍️",
+    "colors": [
+      "#27272a",
+      "#09090b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_happy_hanukkah",
+    "text": "Happy Hanukkah!",
+    "icon": "🕎",
+    "colors": [
+      "#2563eb",
+      "#1e40af"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_khong_con_ky_uc_nao",
+    "text": "KHÔNG CÒN KÝ ỨC NÀO",
+    "icon": "🌌",
+    "colors": [
+      "#4c1d95",
+      "#0284c7"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_van_ban",
+    "text": "Văn bản",
+    "icon": "Aa",
+    "colors": [
+      "#27272a",
+      "#18181b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_binh_chon",
+    "text": "Bình chọn",
+    "icon": "📊",
+    "colors": [
+      "#6366f1",
+      "#4f46e5"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_mau_sac",
+    "text": "Màu sắc",
+    "icon": "🎨",
+    "colors": [
+      "#27272a",
+      "#18181b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_review",
+    "text": "Review",
+    "icon": "⭐",
+    "colors": [
+      "#27272a",
+      "#18181b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_dang_phat",
+    "text": "Đang phát",
+    "icon": "🎵",
+    "colors": [
+      "#27272a",
+      "#18181b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_vi_tri",
+    "text": "Vị trí",
+    "icon": "📍",
+    "colors": [
+      "#27272a",
+      "#18181b"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_thoi_tiet",
+    "text": "Thời tiết",
+    "icon": "☀️",
+    "colors": [
+      "#38bdf8",
+      "#0284c7"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_mua_nhan_ma",
+    "text": "Mùa Nhân Mã",
+    "icon": "♐",
+    "colors": [
+      "#a855f7",
+      "#7e22ce"
+    ],
+    "text_color": "#ffffff"
+  },
+  {
+    "key": "app_trich_dan",
+    "text": "Trích dẫn",
+    "icon": "❝",
+    "colors": [
+      "#ffffff",
+      "#f1f5f9"
+    ],
+    "text_color": "#0f172a"
+  },
+  {
+    "key": "app_tin_nong",
+    "text": "Tin nóng",
+    "icon": "📺",
+    "colors": [
+      "#dc2626",
+      "#b91c1c"
+    ],
+    "text_color": "#ffffff"
+  }
+]

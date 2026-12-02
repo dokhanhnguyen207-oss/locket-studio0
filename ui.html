@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Locket Studio Web</title>
+  <style>
+    :root {
+      --bg: #f6f5fb;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --primary: #7c3aed;
+      --primary-hover: #6d28d9;
+      --text: #1e1b4b;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 255px; background: var(--card); border-right: 1px solid var(--border);
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .user-box {
+      background: linear-gradient(135deg, #f5f3ff, #fdf2f8);
+      border: 1px solid #e9d5ff; border-radius: 14px; padding: 12px; margin-bottom: 14px;
+    }
+    .user-name { font-weight: 800; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-uid { font-size: 11px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-item {
+      display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; color: #4b5563; cursor: pointer; margin-bottom: 4px;
+    }
+    .nav-item:hover { background: #f3f4f6; }
+    .nav-item.active { background: var(--primary); color: #fff; }
+    .hw-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px;
+      padding: 10px; font-size: 11px; margin-bottom: 10px;
+    }
+    .btn-outline {
+      width: 100%; padding: 9px; border-radius: 9px; border: 1px solid var(--border);
+      background: #fff; font-weight: 600; font-size: 12.5px; cursor: pointer; color: var(--text);
+    }
+    .workspace {
+      flex: 1; padding: 20px 24px; display: grid;
+      grid-template-columns: 1.4fr 0.75fr; gap: 22px; align-items: start;
+    }
+    .header-bar {
+      grid-column: 1 / -1; background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 16px; display: flex;
+      justify-content: space-between; align-items: center; font-size: 12.5px;
+    }
+    .pill-status {
+      background: #dcfce7; color: #166534; padding: 4px 11px;
+      border-radius: 999px; font-weight: 700; font-size: 11.5px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 18px; }
+    .sub { color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+    .section-title {
+      font-size: 11.5px; font-weight: 800; color: var(--primary); text-transform: uppercase;
+      margin: 16px 0 8px; border-top: 1px dashed #e5e7eb; padding-top: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .box-dashed { border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 12px; background: #fafafe; }
+    .box-frame { border: 1.5px dashed #c084fc; border-radius: 12px; padding: 12px; background: #faf5ff; margin-top: 10px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 5px; color: #374151; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="datetime-local"], select {
+      width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 13px; background: #fff;
+    }
+    .btn-primary {
+      width: 100%; padding: 11px; border: none; border-radius: 10px; background: var(--primary);
+      color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer; margin-top: 12px;
+    }
+    .btn-sm {
+      padding: 7px 11px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff;
+      font-size: 12px; font-weight: 600; cursor: pointer; margin-top: 6px;
+    }
+    .btn-pink {
+      padding: 9px 14px; border-radius: 9px; border: none; background: #ec4899;
+      color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .check-row { display: flex; align-items: center; gap: 7px; font-size: 12.5px; margin-top: 7px; cursor: pointer; }
+    .color-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .color-row input[type="color"] { width: 34px; height: 30px; border: none; background: none; cursor: pointer; }
+    .checker-bg {
+      background-image:
+        linear-gradient(45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(-45deg, #e2e8f0 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2e8f0 75%),
+        linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      background-color: #ffffff;
+    }
+    .frame-shelf {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 9px; max-height: 230px; overflow-y: auto; padding: 8px;
+      border: 1px solid #e9d5ff; border-radius: 12px; background: #faf5ff;
+    }
+    .frame-card {
+      position: relative; background: #fff; border: 2px solid #e5e7eb;
+      border-radius: 10px; padding: 6px; text-align: center; cursor: pointer;
+    }
+    .frame-card.active { border-color: #7c3aed; background: #f3e8ff; }
+    .frame-thumb {
+      width: 100%; aspect-ratio: 1/1; border-radius: 7px; object-fit: contain;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .frame-card-title { font-size: 11px; font-weight: 700; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .frame-del-btn {
+      position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%;
+      border: none; background: #dc2626; color: #fff; font-size: 11px; line-height: 18px; padding: 0; cursor: pointer;
+    }
+    .slot-badge {
+      display: inline-block; background: #ede9fe; color: #5b21b6; font-weight: 700;
+      font-size: 11.5px; padding: 4px 10px; border-radius: 999px; margin-top: 8px;
+    }
+    .cutout-editor { display: none; margin-top: 10px; padding: 10px; border-radius: 10px; background: #fff; border: 1px solid #d8b4fe; }
+    .cutout-grid { display: grid; grid-template-columns: 170px 1fr; gap: 12px; align-items: center; }
+    #cutoutPreviewCanvas { width: 170px; height: 170px; border-radius: 10px; border: 2px solid #a855f7; cursor: crosshair; display: block; }
+    .booth-stage {
+      position: relative; width: 100%; max-width: 440px; aspect-ratio: 4 / 3;
+      background: #18181b; border-radius: 16px; overflow: hidden; margin: 10px auto;
+      border: 3px solid #f472b6; display: flex; align-items: center; justify-content: center;
+    }
+    .booth-stage video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: none; }
+    .booth-placeholder { color: #a1a1aa; font-size: 13px; text-align: center; padding: 16px; }
+    .countdown-overlay {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      font-size: 86px; font-weight: 900; color: #fff; background: rgba(0,0,0,0.25); pointer-events: none;
+    }
+    .flash-overlay { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+    .booth-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+    .friend-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; max-height: 110px; overflow-y: auto;
+      padding: 8px; border: 1px solid #e5e7eb; border-radius: 10px; background: #f9fafb; margin-top: 6px;
+    }
+    .chip { font-size: 11.5px; padding: 4px 9px; border-radius: 999px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; }
+    .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .phone-wrap {
+      background: linear-gradient(145deg, #f3e8ff, #fce7f3); border: 1px solid #e9d5ff;
+      border-radius: 28px; padding: 16px; text-align: center; position: sticky; top: 20px;
+    }
+    .phone-frame { background: #fff; border-radius: 34px; padding: 14px; border: 4px solid #f5d0fe; }
+    .phone-notch { width: 80px; height: 14px; background: #1e1b4b; border-radius: 999px; margin: 0 auto 10px; }
+    .screen-square {
+      width: 100%; aspect-ratio: 1 / 1; background: #111827; border-radius: 26px; overflow: hidden;
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .screen-square canvas, .screen-square video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .live-pill {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      max-width: 88%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .msg { font-size: 12.5px; margin-top: 10px; padding: 9px 12px; border-radius: 8px; display: none; }
+    .msg.ok { display: block; background: #dcfce7; color: #166534; }
+    .msg.err { display: block; background: #fee2e2; color: #991b1b; }
+    .feed-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 12px; }
+    .feed-item { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 12px; background: #fff; }
+    .feed-item img { width: 100%; aspect-ratio: 1/1; object-fit: cover; background: #111; }
+    .feed-actions { display: flex; gap: 4px; padding: 6px 8px; border-top: 1px solid #f3f4f6; flex-wrap: wrap; }
+    .mini-btn { padding: 3px 7px; font-size: 11px; border-radius: 6px; border: 1px solid #e5e7eb; background: #f9fafb; cursor: pointer; }
+    .friend-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #f3f4f6; font-size: 12.5px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.5); display: none; align-items: center; justify-content: center; z-index: 99; }
+    .modal-card { background: #fff; width: 370px; border-radius: 16px; padding: 22px; }
+  </style>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Locket Studio">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:title" content="Locket Studio - Đăng Khoảnh Khắc & Caption">
+  <meta property="og:description" content="Tạo khung viền, chọn hơn 250 mẫu caption màu gradient và đăng trực tiếp lên Locket.">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <style id="mobile-pwa-styles">
+    html, body { max-width: 100vw; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+    @media (max-width: 900px) {
+      body {
+        padding: 10px !important;
+        padding-top: max(12px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+      }
+      .app-layout, .main-layout, .studio-grid, .grid-2, .grid-3, .row, [style*="grid-template-columns"], [style*="display: flex"] {
+        flex-direction: column !important;
+        grid-template-columns: 1fr !important;
+      }
+      aside, .sidebar, nav {
+        width: 100% !important; max-width: 100% !important; min-width: 0 !important;
+        flex-direction: row !important; overflow-x: auto !important; white-space: nowrap !important;
+        gap: 8px !important; padding: 8px !important;
+      }
+      aside button, .sidebar button, nav button, aside a, .sidebar a { flex: 0 0 auto !important; width: auto !important; }
+      main, .content, .panel, .card { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+      input, select, textarea { font-size: 16px !important; min-height: 44px !important; }
+      button, .btn { min-height: 44px !important; touch-action: manipulation; }
+      canvas, video, .preview-frame, .phone-preview { max-width: 100% !important; height: auto !important; }
+    }
+  </style>
+
+</head>
+<body>
+  <aside class="sidebar">
+    <div>
+      <div class="user-box">
+        <div class="user-name" id="sbName">Chưa đăng nhập</div>
+        <div class="user-uid" id="sbUid">Bấm nút bên dưới để kết nối</div>
+      </div>
+      <div class="nav-item active" onclick="switchTab('tab-post', this)">✨ Đăng Khoảnh Khắc</div>
+      <div class="nav-item" onclick="switchTab('tab-booth', this)">📸 Photobooth Cute</div>
+      <div class="nav-item" onclick="switchTab('tab-draw', this)">🎨 Vẽ Tay & Thiệp Note</div>
+      <div class="nav-item" onclick="switchTab('tab-queue', this)">⏰ Hẹn Giờ & Hàng Đợi</div>
+      <div class="nav-item" onclick="switchTab('tab-feed', this)">📰 Bảng Tin & Lịch Sử</div>
+      <div class="nav-item" onclick="switchTab('tab-friends', this)">👥 Bạn Bè & Hồ Sơ</div>
+    </div>
+    <div>
+      <div class="hw-box">
+        <div style="font-weight:800; color:#475569;">PHẦN CỨNG GIẢ LẬP</div>
+        <div style="font-weight:700; margin-top:3px;" id="hwModel">iPhone 15 Pro Max (iOS 18.1.0)</div>
+        <div style="color:#64748b; margin-top:2px;">Engine: locket.js v0.0.3</div>
+      </div>
+      <button class="btn-outline" onclick="openLogin()">🔑 Đăng Nhập / Quản Lý Phiên</button>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <div class="header-bar">
+      <div><strong>Locket Studio Web</strong> • Kết nối SDK trực tiếp</div>
+      <div class="pill-status">● SẴN SÀNG</div>
+    </div>
+
+    <div>
+      <!-- TAB 1 -->
+      <div id="tab-post" class="tab-pane active card">
+        <h2>Đăng Khoảnh Khắc Lên Locket</h2>
+        <div class="sub">Hỗ trợ ảnh, video, cắt vuông 1:1, 5 bộ lọc màu, úp khung viền PNG và nhãn gradient.</div>
+
+        <div class="section-title">1. Nguồn ảnh & video đầu vào</div>
+        <div class="grid-2">
+          <div class="box-dashed">
+            <label>Chọn ảnh (.jpg/.png) hoặc Video (.mp4)</label>
+            <input type="file" id="fileInput" accept="image/*,video/mp4,video/quicktime" onchange="handleMediaUpload(this)" />
+            <button class="btn-sm" onclick="startWebcam()">📷 Chụp nhanh từ Webcam</button>
+            <video id="webcamVideo" autoplay playsinline style="display:none; width:100%; border-radius:8px; margin-top:8px;"></video>
+            <button id="snapBtn" class="btn-sm" style="display:none; background:#7c3aed; color:#fff;" onclick="captureWebcam()">Chụp ảnh ngay</button>
+          </div>
+          <div class="box-dashed">
+            <label>Hoặc dán liên kết URL ảnh</label>
+            <input type="text" id="urlInput" placeholder="https://example.com/photo.jpg" />
+            <button class="btn-sm" onclick="loadImageFromUrl()">Tải ảnh từ liên kết</button>
+          </div>
+        </div>
+
+        <div class="section-title">2. Xử lý hậu kỳ & Úp Khung Viền (Frame PNG)</div>
+        <div class="grid-2">
+          <div>
+            <label>Bộ lọc màu sắc (5 bộ lọc)</label>
+            <select id="filterSelect" onchange="renderCanvas()">
+              <option value="none">Màu gốc trung thực</option>
+              <option value="brightness(1.06) contrast(1.04) saturate(1.18)">Trong trẻo Pastel</option>
+              <option value="sepia(0.25) contrast(1.08) brightness(1.02)">Film Cổ Điển</option>
+              <option value="saturate(1.3) hue-rotate(-8deg) brightness(1.05)">Nắng Ấm Golden</option>
+              <option value="grayscale(1) contrast(1.15)">Đen Trắng Nghệ Thuật</option>
+            </select>
+          </div>
+          <div>
+            <label>Tùy chọn khung & huy hiệu</label>
+            <label class="check-row"><input type="checkbox" id="cropSquare" checked onchange="renderCanvas()" /> Tự cắt vuông chuẩn khung 1:1 (1080×1080)</label>
+            <label class="check-row"><input type="checkbox" id="badgeStamp" onchange="renderCanvas()" /> Đóng dấu góc huy hiệu LOCKET iOS</label>
+          </div>
+        </div>
+
+        <div class="box-frame">
+          <div class="grid-2">
+            <div>
+              <label>🖼️ Chọn mẫu khung đơn có sẵn</label>
+              <select id="framePreset" onchange="renderCanvas()">
+                <option value="none">Không dùng khung viền</option>
+                <option value="polaroid">Khung Trắng Polaroid Cổ Điển</option>
+                <option value="cinema">Khung Điện Ảnh (Viền Đen Trên Dưới)</option>
+                <option value="pastel">Khung Pastel Bo Tròn Hồng Tím</option>
+              </select>
+            </div>
+            <div>
+              <label>⬆️ Chọn nhanh khung PNG từ máy (.png)</label>
+              <input type="file" id="customFrameInput" accept="image/png" onchange="handleFrameUpload(this)" />
+              <button class="btn-sm" onclick="clearCustomFrame()">Xóa khung PNG</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">3. Chế độ nhãn thông minh & phối màu Gradient</div>
+        <div class="grid-2">
+          <div>
+            <label>Tìm & chọn mẫu nhãn (<span id="presetCountLabel">0</span> mẫu)</label>
+            <input type="text" id="presetSearch" placeholder="Gõ từ khóa lọc nhãn (để trống để hiện tất cả)..." oninput="filterPresets()" style="margin-bottom:6px;" />
+            <select id="presetSelect" onchange="applyPreset()">
+              <option value="">-- Nhập chữ & phối màu tự do bên cạnh --</option>
+            </select>
+          </div>
+          <div>
+            <label>Nội dung chú thích & Icon Emoji</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="iconInput" placeholder="⚡" style="width:54px; text-align:center;" oninput="updateLivePill()" />
+              <input type="text" id="captionInput" placeholder="Nhập lời nhắn hiển thị trên ảnh..." oninput="onManualCaptionInput()" />
+            </div>
+            <div class="color-row">
+              <span style="font-size:11.5px; font-weight:600;">Nền:</span>
+              <input type="color" id="gradStart" value="#ff416c" oninput="onManualColorInput()" />
+              <input type="color" id="gradEnd" value="#8a2387" oninput="onManualColorInput()" />
+              <span style="font-size:11.5px; font-weight:600;">Chữ:</span>
+              <input type="color" id="textColor" value="#ffffff" oninput="updateLivePill()" />
+              <button class="btn-sm" style="margin-top:0;" onclick="saveCurrentPreset()">💾 Lưu mẫu nhãn</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">4. Đối tượng nhận khoảnh khắc</div>
+        <div style="display:flex; gap:14px; font-size:12.5px;">
+          <label class="check-row"><input type="radio" name="audience" value="all" checked onchange="toggleRecipients()" /> Tất cả bạn bè</label>
+          <label class="check-row"><input type="radio" name="audience" value="private" onchange="toggleRecipients()" /> Chỉ mình tôi (Private)</label>
+          <label class="check-row"><input type="radio" name="audience" value="custom" onchange="toggleRecipients()" /> Chọn bạn bè cụ thể</label>
+        </div>
+        <div id="recipientBox" style="display:none; margin-top:6px;">
+          <div class="friend-chips" id="recipientChips">Đang tải danh sách bạn bè...</div>
+        </div>
+
+        <button class="btn-primary" onclick="publishMoment()">🚀 Đăng Khoảnh Khắc Lên Locket</button>
+        <div id="postMsg" class="msg"></div>
+      </div>
+
+      <!-- TAB 2: PHOTOBOOTH -->
+      <div id="tab-booth" class="tab-pane card">
+        <h2>📸 Photobooth Cute (Tự Nhận Diện 2, 3, 4, 5, 6... Ô Ảnh)</h2>
+        <div class="sub">Chọn 1 khung có sẵn trên kệ bên dưới hoặc úp khung mới bất kỳ (2, 3, 4, 5, 6... ô) — web tự đếm số lỗ trống và điều chỉnh số tấm chụp.</div>
+
+        <div class="section-title" style="border-top:none; margin-top:2px;">1. Kệ khung Photobooth có sẵn (Bấm để chọn)</div>
+        <div class="frame-shelf" id="boothFrameGallery"></div>
+        <div id="activeSlotBadge" class="slot-badge">Khung đang chọn: 4 ô ảnh</div>
+
+        <div class="section-title">2. Chụp ảnh vào khung đang chọn</div>
+        <div class="grid-2">
+          <div>
+            <label>Bộ lọc màu ảnh chụp</label>
+            <select id="boothFilter" onchange="renderPhotobooth()">
+              <option value="brightness(1.06) contrast(1.04) saturate(1.16)">Sáng Da Trong Trẻo (Khuyên dùng)</option>
+              <option value="none">Màu Camera Gốc</option>
+              <option value="grayscale(1) contrast(1.2)">Đen Trắng Studio Hàn Quốc</option>
+              <option value="sepia(0.28) contrast(1.08)">Film Ấm Vintage</option>
+            </select>
+          </div>
+          <div>
+            <label>Chữ chân khung & ngày chụp</label>
+            <input type="text" id="boothFooter" value="LOCKET PHOTOBOOTH ✨" oninput="renderPhotobooth()" />
+            <label class="check-row"><input type="checkbox" id="boothShowFooter" checked onchange="renderPhotobooth()" /> Hiện chữ chân khung</label>
+          </div>
+        </div>
+
+        <div class="booth-stage">
+          <div class="booth-placeholder" id="boothCamHint">Bấm <strong>"Bật Camera"</strong> bên dưới để tạo dáng chụp</div>
+          <video id="boothCamVideo" autoplay playsinline></video>
+          <div class="countdown-overlay" id="boothCountdown">3</div>
+          <div class="flash-overlay" id="boothFlash"></div>
+        </div>
+
+        <div class="booth-controls">
+          <button class="btn-pink" onclick="startBoothCamera()">📷 Bật Camera</button>
+          <button id="autoCaptureBtn" class="btn-pink" style="background:#7c3aed;" onclick="autoCaptureAll()">⚡ Chụp Tự Động 4 Tấm (3s)</button>
+          <button class="btn-sm" style="margin-top:0;" onclick="snapSingleBoothShot()">📸 Chụp Từng Tấm (<span id="boothSlotCount">0</span>/<span id="boothTotalCount">4</span>)</button>
+          <button class="btn-sm" style="margin-top:0;" onclick="resetBoothShots()">🔄 Chụp Lại</button>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label id="boothFileLabel">Hoặc chọn sẵn 1 đến 4 ảnh từ máy tính để lồng vào khung</label>
+          <input type="file" id="boothFiles" accept="image/*" multiple onchange="loadBoothFromFiles(this)" />
+        </div>
+
+        <button class="btn-primary" onclick="publishMoment()">🚀 Đăng Khung Photobooth Này Lên Locket</button>
+        <div id="boothPostMsg" class="msg"></div>
+
+        <div class="section-title">3. 🪄 Úp & Tự Khoét Lỗ Khung Mới (Hỗ trợ 2, 3, 4, 5, 6... ô)</div>
+        <div class="box-frame">
+          <div class="grid-2">
+            <div>
+              <label>Đặt tên cho khung mới</label>
+              <input type="text" id="newBoothFrameName" placeholder="Ví dụ: Khung 3 Ô Dọc / Khung 6 Ô" />
+            </div>
+            <div>
+              <label>Chọn ảnh khung (.jpg hoặc .png chưa khoét lỗ)</label>
+              <input type="file" id="newBoothFrameFile" accept="image/*" onchange="handleRawTemplateSelect(this)" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:8px;">
+            <div>
+              <label>Chế độ khoét lỗ (2, 3, 4, 5, 6... ô tùy khung)</label>
+              <select id="cutoutMode" onchange="processTemplateCutout()">
+                <option value="flood-4">🪄 Tự khoét 4 ô màu đặc (Lưới 2×2)</option>
+                <option value="flood-2">🪄 Tự khoét 2 ô màu đặc (2 ô dọc đôi)</option>
+                <option value="flood-3">🪄 Tự khoét 3 ô màu đặc (3 cột dọc)</option>
+                <option value="flood-6">🪄 Tự khoét 6 ô màu đặc (Lưới 2×3)</option>
+                <option value="manual">👆 Chỉ khoét bằng cách bấm chuột vào từng ô (2, 3, 4, 5, 6... ô tùy ý)</option>
+                <option value="rect-4">✂️ Khoét thẳng 4 ô bo góc chuẩn (Khi mẫu có sẵn ảnh bên trong)</option>
+                <option value="none">🖼️ Giữ nguyên ảnh gốc (Ảnh PNG đã khoét lỗ sẵn)</option>
+              </select>
+            </div>
+            <div>
+              <label>Độ nhạy tách màu (<span id="tolVal">38</span>)</label>
+              <input type="range" id="cutoutTolerance" min="10" max="110" value="38" style="width:100%;" oninput="document.getElementById('tolVal').textContent=this.value; processTemplateCutout();" />
+            </div>
+          </div>
+
+          <div id="cutoutEditorBox" class="cutout-editor">
+            <div class="cutout-grid">
+              <canvas id="cutoutPreviewCanvas" width="1080" height="1080" class="checker-bg" onclick="handleCutoutPreviewClick(event)"></canvas>
+              <div style="font-size:12px; color:#4b5563;">
+                <div id="cutoutDetectedText" style="font-weight:800; color:#6b21a8; margin-bottom:5px;">Đã nhận diện: 0 lỗ trống</div>
+                <div>• Vùng hiện <strong>ô caro xám trắng</strong> là lỗ trống sẽ lộ ảnh camera của bạn.</div>
+                <div style="margin-top:4px;">• Với khung 2, 3, 5, 6... ô bất kỳ, hãy <strong>bấm chuột trực tiếp vào từng ô</strong> trên hình bên trái để khoét thêm cho đến khi đủ số ô.</div>
+                <button class="btn-sm" onclick="processTemplateCutout()">🔄 Đặt lại</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn-pink" style="background:#7c3aed;" onclick="saveNewBoothFrame()">💾 Lưu Khung Đã Khoét Lên Web</button>
+            <button class="btn-sm" style="margin-top:0;" onclick="downloadSampleBoothTemplate()">⬇️ Tải Khung Mẫu Theo Số Ô Đang Chọn (.png)</button>
+          </div>
+          <div id="frameSaveMsg" class="msg"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div id="tab-draw" class="tab-pane card">
+        <h2>Vẽ Tay & Thiệp Note</h2>
+        <div class="sub">Vẽ trực tiếp bằng chuột lên khung thiệp để gửi cho bạn bè.</div>
+        <div class="color-row" style="margin-bottom:10px;">
+          <span style="font-size:12px; font-weight:600;">Màu nền:</span>
+          <input type="color" id="noteBg" value="#fef08a" onchange="clearDrawCanvas()" />
+          <span style="font-size:12px; font-weight:600;">Màu bút:</span>
+          <input type="color" id="brushColor" value="#1e1b4b" />
+          <button class="btn-sm" onclick="clearDrawCanvas()">Xóa vẽ lại</button>
+        </div>
+        <canvas id="drawPad" width="420" height="420" style="border:1px solid #cbd5e1; border-radius:16px; cursor:crosshair; max-width:100%;"></canvas>
+        <button class="btn-primary" onclick="sendDrawingToPreview()">Chuyển sang khung xem trước</button>
+      </div>
+
+      <!-- TAB 4 -->
+      <div id="tab-queue" class="tab-pane card">
+        <h2>Hẹn Giờ & Hàng Đợi Đăng Tự Động</h2>
+        <div class="sub">Đặt lịch tự động đăng nội dung hiện tại trên khung xem trước vào đúng thời điểm chọn.</div>
+        <label>Chọn ngày và giờ đăng</label>
+        <input type="datetime-local" id="scheduleTime" />
+        <button class="btn-primary" onclick="addSchedule()">➕ Thêm vào hàng đợi hẹn giờ</button>
+        <div id="queueList" style="margin-top:14px; font-size:13px;"></div>
+      </div>
+
+      <!-- TAB 5 -->
+      <div id="tab-feed" class="tab-pane card">
+        <h2>Bảng Tin Bạn Bè & Lịch Sử Cá Nhân</h2>
+        <div class="sub">Xem khoảnh khắc mới nhất, thả cảm xúc, bình luận, kiểm tra lượt xem hoặc xóa bài.</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-sm" onclick="loadFeed('friends')">🔄 Bảng tin bạn bè (getLatest)</button>
+          <button class="btn-sm" onclick="loadFeed('mine')">📂 Bài đã đăng của tôi (getMoments)</button>
+        </div>
+        <div id="feedContainer" class="feed-grid"></div>
+      </div>
+
+      <!-- TAB 6 -->
+      <div id="tab-friends" class="tab-pane card">
+        <h2>Quản Lý Bạn Bè & Hồ Sơ Cá Nhân</h2>
+        <div class="section-title" style="border-top:none; margin-top:4px;">Cập nhật hồ sơ Locket</div>
+        <div class="grid-2">
+          <div><label>Tên (First Name)</label><input type="text" id="profFirst" /></div>
+          <div><label>Họ (Last Name)</label><input type="text" id="profLast" /></div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label>Ngày sinh (YYYY-MM-DD)</label><input type="date" id="profBirth" /></div>
+          <div><label>Đổi ảnh đại diện mới</label><input type="file" id="profAvatar" accept="image/*" /></div>
+        </div>
+        <button class="btn-sm" style="background:#7c3aed; color:#fff; margin-top:10px;" onclick="updateProfile()">Lưu thay đổi hồ sơ</button>
+        <div id="profMsg" class="msg"></div>
+
+        <div class="section-title">Danh sách bạn bè & Kết bạn</div>
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="text" id="addFriendUser" placeholder="Nhập username bạn bè để gửi lời mời..." />
+          <button class="btn-sm" style="margin-top:0; white-space:nowrap;" onclick="addFriend()">➕ Gửi lời mời</button>
+        </div>
+        <div id="friendsListBox" style="max-height:260px; overflow-y:auto; border:1px solid #e5e7eb; border-radius:10px;"></div>
+      </div>
+    </div>
+
+    <div class="phone-wrap">
+      <div style="font-size:11.5px; font-weight:800; color:#7e22ce; margin-bottom:10px;">KHUNG MÁY PASTEL • XEM TRƯỚC</div>
+      <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="screen-square">
+          <canvas id="previewCanvas" width="1080" height="1080"></canvas>
+          <video id="previewVideo" controls style="display:none;"></video>
+          <div id="livePill" class="live-pill" style="display:none;"></div>
+        </div>
+        <div style="margin-top:12px; font-size:11.5px; color:#6b7280;">Kiểm tra khung hình trước khi bấm đăng</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-bg" id="loginModal">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">Đăng Nhập & Phiên Locket</h3>
+      <label>Email Locket</label>
+      <input type="email" id="loginEmail" placeholder="you@gmail.com" />
+      <label style="margin-top:10px;">Mật khẩu</label>
+      <input type="password" id="loginPass" placeholder="••••••••" />
+      <button class="btn-primary" onclick="submitLogin()">Xác nhận đăng nhập</button>
+      <button class="btn-outline" style="margin-top:8px;" onclick="refreshToken()">🔄 Làm mới Token thủ công</button>
+      <button class="btn-outline" style="margin-top:8px;" onclick="closeLogin()">Đóng cửa sổ</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentImg = null;
+    let customFrameImg = null;
+    let currentVideoBase64 = "";
+    let allPresets = [];
+    let selectedNoteTypeKey = "";
+    let selectedRecipients = new Set();
+    let friendsCache = [];
+    let webcamStream = null;
+    let boothStream = null;
+    let boothShots = [];
+    let boothAutoRunning = false;
+    let schedules = [];
+    let savedBoothFrames = [];
+    let activeBoothSelection = { type: "builtin", id: "pink-hearts", img: null, slots: null };
+    let rawTemplateImg = null;
+
+    const fallbackViPresets = [
+      { text: "Chào buổi sáng!", icon: "☀️", colors: ["#ff9a9e", "#fecfef"], textColor: "#1e1b4b" },
+      { text: "Ngủ ngon nhé", icon: "🌙", colors: ["#0f172a", "#312e81"], textColor: "#ffffff" },
+      { text: "Đang chill", icon: "🎧", colors: ["#06b6d4", "#3b82f6"], textColor: "#ffffff" },
+      { text: "Đang học bài", icon: "📚", colors: ["#f59e0b", "#d97706"], textColor: "#ffffff" },
+      { text: "Đang làm việc", icon: "💻", colors: ["#1e293b", "#475569"], textColor: "#ffffff" },
+      { text: "Đói bụng quá", icon: "🍜", colors: ["#f97316", "#ef4444"], textColor: "#ffffff" },
+      { text: "Đi cà phê", icon: "🧋", colors: ["#92400e", "#d97706"], textColor: "#ffffff" },
+      { text: "Nhớ bạn", icon: "💌", colors: ["#ec4899", "#8b5cf6"], textColor: "#ffffff" },
+      { text: "Đi chơi thôi", icon: "✨", colors: ["#8b5cf6", "#ec4899"], textColor: "#ffffff" },
+      { text: "Hết pin rồi", icon: "🪫", colors: ["#374151", "#111827"], textColor: "#f87171" },
+      { text: "Cuối tuần vui vẻ", icon: "🎉", colors: ["#10b981", "#059669"], textColor: "#ffffff" },
+      { text: "Trời đẹp quá", icon: "🌤️", colors: ["#38bdf8", "#818cf8"], textColor: "#ffffff" }
+    ];
+
+    const builtinBoothThemes = [
+      { id: "2-vibe", name: "2 Ảnh Dọc Đôi", icon: "✌️", bg: "#fde68a" },
+      { id: "3-strip", name: "3 Ảnh Dải Dọc", icon: "🎞️", bg: "#bbf7d0" },
+      { id: "pink-hearts", name: "4 Ảnh Hồng Tim", icon: "🌸", bg: "#fbcfe8" },
+      { id: "film-strip", name: "4 Ảnh Phim 35mm", icon: "🎬", bg: "#18181b" },
+      { id: "5-collage", name: "5 Ảnh Collage", icon: "⭐", bg: "#ddd6fe" },
+      { id: "6-grid", name: "6 Ảnh Lưới 2×3", icon: "💜", bg: "#bae6fd" }
+    ];
+
+    function getPresetSlots(layoutKey) {
+      if (layoutKey === "2-vibe" || layoutKey === "flood-2") {
+        return [
+          { x: 56, y: 70, w: 464, h: 880 },
+          { x: 560, y: 70, w: 464, h: 880 }
+        ];
+      }
+      if (layoutKey === "3-strip" || layoutKey === "flood-3") {
+        return [
+          { x: 52, y: 70, w: 304, h: 880 },
+          { x: 388, y: 70, w: 304, h: 880 },
+          { x: 724, y: 70, w: 304, h: 880 }
+        ];
+      }
+      if (layoutKey === "5-collage") {
+        return [
+          { x: 52, y: 56, w: 470, h: 890 },
+          { x: 558, y: 56, w: 224, h: 432 },
+          { x: 804, y: 56, w: 224, h: 432 },
+          { x: 558, y: 514, w: 224, h: 432 },
+          { x: 804, y: 514, w: 224, h: 432 }
+        ];
+      }
+      if (layoutKey === "6-grid" || layoutKey === "flood-6") {
+        return [
+          { x: 52, y: 60, w: 304, h: 425 },
+          { x: 388, y: 60, w: 304, h: 425 },
+          { x: 724, y: 60, w: 304, h: 425 },
+          { x: 52, y: 515, w: 304, h: 425 },
+          { x: 388, y: 515, w: 304, h: 425 },
+          { x: 724, y: 515, w: 304, h: 425 }
+        ];
+      }
+      return [
+        { x: 52, y: 56, w: 470, h: 432 },
+        { x: 558, y: 56, w: 470, h: 432 },
+        { x: 52, y: 514, w: 470, h: 432 },
+        { x: 558, y: 514, w: 470, h: 432 }
+      ];
+    }
+
+    function detectSlotsFromSource(imgOrCanvas) {
+      const w = 1080, h = 1080;
+      const off = document.createElement("canvas");
+      off.width = w;
+      off.height = h;
+      const oCtx = off.getContext("2d", { willReadFrequently: true });
+      oCtx.drawImage(imgOrCanvas, 0, 0, w, h);
+      const data = oCtx.getImageData(0, 0, w, h).data;
+
+      const visited = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      const regions = [];
+
+      for (let i = 0; i < w * h; i++) {
+        if (visited[i]) continue;
+        if (data[i * 4 + 3] >= 128) continue;
+
+        let head = 0, tail = 0;
+        visited[i] = 1;
+        queue[tail++] = i;
+
+        let minX = w, minY = h, maxX = 0, maxY = 0, count = 0;
+        while (head < tail) {
+          const pos = queue[head++];
+          const x = pos % w;
+          const y = (pos - x) / w;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+          count++;
+
+          if (x > 0 && !visited[pos - 1] && data[(pos - 1) * 4 + 3] < 128) {
+            visited[pos - 1] = 1; queue[tail++] = pos - 1;
+          }
+          if (x < w - 1 && !visited[pos + 1] && data[(pos + 1) * 4 + 3] < 128) {
+            visited[pos + 1] = 1; queue[tail++] = pos + 1;
+          }
+          if (y > 0 && !visited[pos - w] && data[(pos - w) * 4 + 3] < 128) {
+            visited[pos - w] = 1; queue[tail++] = pos - w;
+          }
+          if (y < h - 1 && !visited[pos + w] && data[(pos + w) * 4 + 3] < 128) {
+            visited[pos + w] = 1; queue[tail++] = pos + w;
+          }
+        }
+
+        const rw = maxX - minX + 1;
+        const rh = maxY - minY + 1;
+        if (count >= 6000 && rw >= 65 && rh >= 65) {
+          regions.push({ x: minX, y: minY, w: rw, h: rh });
+        }
+      }
+
+      regions.sort((a, b) => {
+        if (Math.abs(a.y - b.y) > 65) return a.y - b.y;
+        return a.x - b.x;
+      });
+      return regions;
+    }
+
+    function getCurrentBoothSlots() {
+      if (activeBoothSelection.type === "saved" && Array.isArray(activeBoothSelection.slots) && activeBoothSelection.slots.length > 0) {
+        return activeBoothSelection.slots;
+      }
+      return getPresetSlots(activeBoothSelection.id);
+    }
+
+    function syncBoothSlotUI() {
+      const slots = getCurrentBoothSlots();
+      const total = slots.length;
+      document.getElementById("activeSlotBadge").textContent = "Khung đang chọn: " + total + " ô ảnh";
+      document.getElementById("autoCaptureBtn").textContent = "⚡ Chụp Tự Động " + total + " Tấm (3s)";
+      document.getElementById("boothTotalCount").textContent = String(total);
+      document.getElementById("boothFileLabel").textContent = "Hoặc chọn sẵn 1 đến " + total + " ảnh từ máy tính để lồng vào khung";
+      if (boothShots.length > total) boothShots = boothShots.slice(0, total);
+      document.getElementById("boothSlotCount").textContent = String(boothShots.length);
+    }
+
+    const canvas = document.getElementById("previewCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function switchTab(id, el) {
+      document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      el.classList.add("active");
+      if (id === "tab-booth") {
+        currentVideoBase64 = "";
+        document.getElementById("previewVideo").style.display = "none";
+        canvas.style.display = "block";
+        syncBoothSlotUI();
+        renderPhotobooth();
+      } else {
+        boothAutoRunning = false;
+      }
+      if (id === "tab-feed") loadFeed("friends");
+      if (id === "tab-friends") loadFriends();
+    }
+
+    function openLogin() { document.getElementById("loginModal").style.display = "flex"; }
+    function closeLogin() { document.getElementById("loginModal").style.display = "none"; }
+
+    function buildMergedPresets(serverList, noteTypes) {
+      const merged = [];
+      const seen = new Set();
+
+      (Array.isArray(serverList) ? serverList : []).forEach((item, idx) => {
+        const text = (item.text || item.caption || item.label || item.key || "").trim();
+        const icon = (item.icon || "").trim();
+        const sig = icon + "|" + text;
+        if (!text || seen.has(sig)) return;
+        seen.add(sig);
+        merged.push({
+          id: "srv_" + idx,
+          text: text,
+          key: item.key || item.id || "",
+          icon: icon,
+          colors: item.colors || item.gradient || null,
+          textColor: item.text_color || item.textColor || "#ffffff"
+        });
+      });
+
+      (Array.isArray(noteTypes) ? noteTypes : []).forEach((key, idx) => {
+        const text = key.replace(/_/g, " ");
+        const sig = "|" + text;
+        if (seen.has(sig)) return;
+        seen.add(sig);
+        merged.push({
+          id: "nt_" + idx,
+          text: text,
+          key: key,
+          icon: "",
+          colors: null,
+          textColor: "#ffffff"
+        });
+      });
+
+      fallbackViPresets.forEach((item, idx) => {
+        const sig = item.icon + "|" + item.text;
+        if (seen.has(sig)) return;
+        seen.add(sig);
+        merged.push({
+          id: "fb_" + idx,
+          text: item.text,
+          key: "",
+          icon: item.icon,
+          colors: item.colors,
+          textColor: item.textColor
+        });
+      });
+
+      return merged;
+    }
+
+    async function initApp() {
+      try {
+        const res = await fetch("/api/status");
+        const data = await res.json();
+        if (data.deviceInfo) {
+          document.getElementById("hwModel").textContent =
+            data.deviceInfo.modelName + " (iOS " + data.deviceInfo.iosVersion + ")";
+        }
+        allPresets = buildMergedPresets(data.presetsJson, data.noteTypes);
+        document.getElementById("presetSearch").value = "";
+        renderPresetOptions(allPresets);
+        if (data.authenticated && data.profile) {
+          applyProfileUI(data.profile, data.uid);
+          loadFriends();
+        }
+      } catch (e) {
+        allPresets = buildMergedPresets([], []);
+        renderPresetOptions(allPresets);
+      }
+      await loadSavedBoothFrames();
+      syncBoothSlotUI();
+    }
+
+    function applyProfileUI(profile, uid) {
+      const fullName = ((profile.first_name || "") + " " + (profile.last_name || "")).trim();
+      document.getElementById("sbName").textContent = fullName || profile.username || "Đã kết nối";
+      const shortUid = uid ? " • UID: " + uid.slice(0, 10) + "..." : "";
+      document.getElementById("sbUid").textContent = "@" + (profile.username || "user") + shortUid;
+      document.getElementById("profFirst").value = profile.first_name || "";
+      document.getElementById("profLast").value = profile.last_name || "";
+    }
+
+    function renderPresetOptions(list) {
+      document.getElementById("presetCountLabel").textContent = String(list.length);
+      const select = document.getElementById("presetSelect");
+      select.innerHTML = '<option value="">-- Nhập chữ & phối màu tự do bên cạnh --</option>';
+      list.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = (p.icon ? p.icon + " " : "") + p.text;
+        select.appendChild(opt);
+      });
+    }
+
+    function filterPresets() {
+      const q = document.getElementById("presetSearch").value.toLowerCase().trim();
+      if (!q) return renderPresetOptions(allPresets);
+      renderPresetOptions(allPresets.filter(p => p.text.toLowerCase().includes(q) || p.key.toLowerCase().includes(q)));
+    }
+
+    function applyPreset() {
+      const id = document.getElementById("presetSelect").value;
+      const p = allPresets.find(x => x.id === id);
+      if (!p) { selectedNoteTypeKey = ""; return; }
+      selectedNoteTypeKey = p.key || "";
+      document.getElementById("captionInput").value = p.text;
+      document.getElementById("iconInput").value = p.icon || "";
+      if (Array.isArray(p.colors) && p.colors.length >= 2) {
+        document.getElementById("gradStart").value = p.colors[0];
+        document.getElementById("gradEnd").value = p.colors[1];
+      }
+      if (p.textColor) document.getElementById("textColor").value = p.textColor;
+      updateLivePill();
+    }
+
+    async function saveCurrentPreset() {
+      const text = document.getElementById("captionInput").value.trim();
+      if (!text) return alert("Vui lòng nhập nội dung chú thích trước khi lưu mẫu.");
+      const res = await fetch("/api/presets", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: text,
+          icon: document.getElementById("iconInput").value.trim(),
+          colors: [document.getElementById("gradStart").value, document.getElementById("gradEnd").value],
+          textColor: document.getElementById("textColor").value
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        allPresets = buildMergedPresets(data.presetsJson, []);
+        document.getElementById("presetSearch").value = "";
+        renderPresetOptions(allPresets);
+        alert("Đã lưu mẫu nhãn vào caption_presets.json!");
+      } else {
+        alert(data.error);
+      }
+    }
+
+    function onManualCaptionInput() {
+      selectedNoteTypeKey = "";
+      document.getElementById("presetSelect").value = "";
+      updateLivePill();
+    }
+
+    function onManualColorInput() {
+      selectedNoteTypeKey = "";
+      document.getElementById("presetSelect").value = "";
+      updateLivePill();
+    }
+
+    function updateLivePill() {
+      const text = document.getElementById("captionInput").value.trim();
+      const icon = document.getElementById("iconInput").value.trim();
+      const pill = document.getElementById("livePill");
+      const full = [icon, text].filter(Boolean).join(" ");
+      if (!full) { pill.style.display = "none"; return; }
+      const c1 = document.getElementById("gradStart").value;
+      const c2 = document.getElementById("gradEnd").value;
+      const tc = document.getElementById("textColor").value;
+      pill.style.display = "block";
+      pill.textContent = full;
+      pill.style.background = "linear-gradient(90deg, " + c1 + ", " + c2 + ")";
+      pill.style.color = tc;
+    }
+
+    async function submitLogin() {
+      const msg = document.getElementById("loginMsg");
+      msg.className = "msg";
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("loginEmail").value,
+          password: document.getElementById("loginPass").value
+        })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        msg.textContent = "Đăng nhập thành công!";
+        msg.className = "msg ok";
+        applyProfileUI(data.profile, data.uid || "");
+        loadFriends();
+        setTimeout(closeLogin, 700);
+      } else {
+        msg.textContent = data.error;
+        msg.className = "msg err";
+      }
+    }
+
+    async function refreshToken() {
+      const msg = document.getElementById("loginMsg");
+      const res = await fetch("/api/refresh", { method: "POST" });
+      const data = await res.json();
+      msg.className = data.ok ? "msg ok" : "msg err";
+      msg.textContent = data.ok ? "Đã làm mới mã phiên (Token) thành công!" : data.error;
+    }
+
+    function handleMediaUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      if (file.type.startsWith("video/")) {
+        reader.onload = () => {
+          currentVideoBase64 = reader.result;
+          currentImg = null;
+          canvas.style.display = "none";
+          const vid = document.getElementById("previewVideo");
+          vid.src = currentVideoBase64;
+          vid.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      } else {
+        currentVideoBase64 = "";
+        document.getElementById("previewVideo").style.display = "none";
+        canvas.style.display = "block";
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => { currentImg = img; renderCanvas(); };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    async function loadImageFromUrl() {
+      const url = document.getElementById("urlInput").value.trim();
+      if (!url) return;
+      const res = await fetch("/api/fetch-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url })
+      });
+      const data = await res.json();
+      if (!data.ok) return alert(data.error);
+      currentVideoBase64 = "";
+      document.getElementById("previewVideo").style.display = "none";
+      canvas.style.display = "block";
+      const img = new Image();
+      img.onload = () => { currentImg = img; renderCanvas(); };
+      img.src = data.dataUrl;
+    }
+
+    async function startWebcam() {
+      const video = document.getElementById("webcamVideo");
+      webcamStream = await navigator.mediaDevices.getUserMedia({ video: true });
+      video.srcObject = webcamStream;
+      video.style.display = "block";
+      document.getElementById("snapBtn").style.display = "inline-block";
+    }
+
+    function captureWebcam() {
+      const video = document.getElementById("webcamVideo");
+      const temp = document.createElement("canvas");
+      temp.width = video.videoWidth;
+      temp.height = video.videoHeight;
+      temp.getContext("2d").drawImage(video, 0, 0);
+      currentVideoBase64 = "";
+      document.getElementById("previewVideo").style.display = "none";
+      canvas.style.display = "block";
+      const img = new Image();
+      img.onload = () => { currentImg = img; renderCanvas(); };
+      img.src = temp.toDataURL("image/jpeg");
+      webcamStream.getTracks().forEach(t => t.stop());
+      video.style.display = "none";
+      document.getElementById("snapBtn").style.display = "none";
+    }
+
+    function handleFrameUpload(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => { customFrameImg = img; renderCanvas(); };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearCustomFrame() {
+      customFrameImg = null;
+      document.getElementById("customFrameInput").value = "";
+      renderCanvas();
+    }
+
+    function renderCanvas() {
+      ctx.clearRect(0, 0, 1080, 1080);
+      ctx.fillStyle = "#18181b";
+      ctx.fillRect(0, 0, 1080, 1080);
+
+      if (currentImg) {
+        ctx.filter = document.getElementById("filterSelect").value;
+        if (document.getElementById("cropSquare").checked) {
+          const size = Math.min(currentImg.width, currentImg.height);
+          const sx = (currentImg.width - size) / 2;
+          const sy = (currentImg.height - size) / 2;
+          ctx.drawImage(currentImg, sx, sy, size, size, 0, 0, 1080, 1080);
+        } else {
+          const ratio = Math.min(1080 / currentImg.width, 1080 / currentImg.height);
+          const w = currentImg.width * ratio;
+          const h = currentImg.height * ratio;
+          ctx.drawImage(currentImg, (1080 - w) / 2, (1080 - h) / 2, w, h);
+        }
+        ctx.filter = "none";
+      } else {
+        ctx.fillStyle = "#a1a1aa";
+        ctx.font = "bold 34px system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText("Chọn ảnh để lồng vào khung", 540, 540);
+      }
+
+      const frameType = document.getElementById("framePreset").value;
+      if (frameType === "polaroid") {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 70;
+        ctx.strokeRect(35, 35, 1010, 1010);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 930, 1080, 150);
+      } else if (frameType === "cinema") {
+        ctx.fillStyle = "#09090b";
+        ctx.fillRect(0, 0, 1080, 120);
+        ctx.fillRect(0, 960, 1080, 120);
+      } else if (frameType === "pastel") {
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 44;
+        ctx.beginPath();
+        ctx.roundRect(22, 22, 1036, 1036, 70);
+        ctx.stroke();
+      }
+
+      if (customFrameImg) ctx.drawImage(customFrameImg, 0, 0, 1080, 1080);
+
+      if (document.getElementById("badgeStamp").checked) {
+        ctx.fillStyle = "rgba(0,0,0,0.55)";
+        ctx.beginPath();
+        ctx.roundRect(42, 42, 235, 54, 27);
+        ctx.fill();
+        ctx.fillStyle = "#facc15";
+        ctx.font = "bold 24px system-ui";
+        ctx.textAlign = "left";
+        ctx.fillText("● LOCKET iOS", 68, 77);
+      }
+    }
+    renderCanvas();
+
+    function handleRawTemplateSelect(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          rawTemplateImg = img;
+          document.getElementById("cutoutEditorBox").style.display = "block";
+          processTemplateCutout();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function floodFillTransparent(cCtx, startX, startY, tolerance) {
+      const w = 1080, h = 1080;
+      const imgData = cCtx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+      const sx = Math.max(0, Math.min(w - 1, Math.round(startX)));
+      const sy = Math.max(0, Math.min(h - 1, Math.round(startY)));
+      const startIdx = (sy * w + sx) * 4;
+      if (data[startIdx + 3] === 0) return;
+
+      const targetR = data[startIdx];
+      const targetG = data[startIdx + 1];
+      const targetB = data[startIdx + 2];
+      const tolSq = tolerance * tolerance * 3;
+      const visited = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      let head = 0, tail = 0;
+
+      const startPos = sy * w + sx;
+      visited[startPos] = 1;
+      queue[tail++] = startPos;
+
+      while (head < tail) {
+        const pos = queue[head++];
+        const p4 = pos * 4;
+        if (data[p4 + 3] === 0) continue;
+        const dr = data[p4] - targetR;
+        const dg = data[p4 + 1] - targetG;
+        const db = data[p4 + 2] - targetB;
+        if (dr * dr + dg * dg + db * db <= tolSq) {
+          data[p4 + 3] = 0;
+          const x = pos % w;
+          const y = (pos - x) / w;
+          if (x > 0 && !visited[pos - 1]) { visited[pos - 1] = 1; queue[tail++] = pos - 1; }
+          if (x < w - 1 && !visited[pos + 1]) { visited[pos + 1] = 1; queue[tail++] = pos + 1; }
+          if (y > 0 && !visited[pos - w]) { visited[pos - w] = 1; queue[tail++] = pos - w; }
+          if (y < h - 1 && !visited[pos + w]) { visited[pos + w] = 1; queue[tail++] = pos + w; }
+        }
+      }
+      cCtx.putImageData(imgData, 0, 0);
+    }
+
+    function updateCutoutStatusLabel() {
+      const cutCanvas = document.getElementById("cutoutPreviewCanvas");
+      const found = detectSlotsFromSource(cutCanvas);
+      document.getElementById("cutoutDetectedText").textContent =
+        "Đã nhận diện: " + found.length + " lỗ trống" + (found.length > 0 ? " (#1 → #" + found.length + ")" : "");
+    }
+
+    function processTemplateCutout() {
+      if (!rawTemplateImg) return;
+      const cutCanvas = document.getElementById("cutoutPreviewCanvas");
+      const cCtx = cutCanvas.getContext("2d", { willReadFrequently: true });
+      cCtx.clearRect(0, 0, 1080, 1080);
+
+      const size = Math.min(rawTemplateImg.width, rawTemplateImg.height);
+      const sx = (rawTemplateImg.width - size) / 2;
+      const sy = (rawTemplateImg.height - size) / 2;
+      cCtx.drawImage(rawTemplateImg, sx, sy, size, size, 0, 0, 1080, 1080);
+
+      const mode = document.getElementById("cutoutMode").value;
+      const tol = Number(document.getElementById("cutoutTolerance").value) || 38;
+
+      if (mode.startsWith("flood-")) {
+        const targetSlots = getPresetSlots(mode);
+        targetSlots.forEach(s => floodFillTransparent(cCtx, s.x + s.w / 2, s.y + s.h / 2, tol));
+      } else if (mode === "rect-4") {
+        const targetSlots = getPresetSlots("pink-hearts");
+        cCtx.save();
+        cCtx.globalCompositeOperation = "destination-out";
+        targetSlots.forEach(s => {
+          cCtx.beginPath();
+          cCtx.roundRect(s.x, s.y, s.w, s.h, 16);
+          cCtx.fill();
+        });
+        cCtx.restore();
+      }
+      updateCutoutStatusLabel();
+    }
+
+    function handleCutoutPreviewClick(ev) {
+      if (!rawTemplateImg) return;
+      const cutCanvas = document.getElementById("cutoutPreviewCanvas");
+      const rect = cutCanvas.getBoundingClientRect();
+      const x = ((ev.clientX - rect.left) / rect.width) * 1080;
+      const y = ((ev.clientY - rect.top) / rect.height) * 1080;
+      const tol = Number(document.getElementById("cutoutTolerance").value) || 38;
+      const cCtx = cutCanvas.getContext("2d", { willReadFrequently: true });
+      floodFillTransparent(cCtx, x, y, tol);
+      updateCutoutStatusLabel();
+    }
+
+    async function loadSavedBoothFrames(selectFileName) {
+      try {
+        const res = await fetch("/api/booth-frames");
+        const data = await res.json();
+        if (data.ok) savedBoothFrames = data.frames || [];
+      } catch (e) {}
+      if (selectFileName) {
+        const found = savedBoothFrames.find(f => f.file === selectFileName);
+        if (found) { selectSavedBoothFrame(found.file, found.url); return; }
+      }
+      renderBoothShelf();
+    }
+
+    function renderBoothShelf() {
+      const box = document.getElementById("boothFrameGallery");
+      const builtinHtml = builtinBoothThemes.map(t => {
+        const activeCls = (activeBoothSelection.type === "builtin" && activeBoothSelection.id === t.id) ? "active" : "";
+        return '<div class="frame-card ' + activeCls + '" onclick="selectBuiltinBoothTheme(\'' + t.id + '\')">' +
+          '<div class="frame-thumb" style="background:' + t.bg + ';">' + t.icon + '</div>' +
+          '<div class="frame-card-title">' + t.name + '</div></div>';
+      }).join("");
+
+      const savedHtml = savedBoothFrames.map(f => {
+        const activeCls = (activeBoothSelection.type === "saved" && activeBoothSelection.id === f.file) ? "active" : "";
+        return '<div class="frame-card ' + activeCls + '" onclick="selectSavedBoothFrame(\'' + f.file + '\', \'' + f.url + '\')">' +
+          '<button class="frame-del-btn" onclick="deleteSavedBoothFrame(event, \'' + f.file + '\')">×</button>' +
+          '<img class="frame-thumb checker-bg" src="' + f.url + '" />' +
+          '<div class="frame-card-title">' + f.name + '</div></div>';
+      }).join("");
+
+      box.innerHTML = savedHtml + builtinHtml;
+    }
+
+    function selectBuiltinBoothTheme(id) {
+      activeBoothSelection = { type: "builtin", id: id, img: null, slots: null };
+      document.getElementById("boothShowFooter").checked = true;
+      syncBoothSlotUI();
+      renderBoothShelf();
+      renderPhotobooth();
+    }
+
+    function selectSavedBoothFrame(file, url) {
+      const img = new Image();
+      img.onload = () => {
+        const detected = detectSlotsFromSource(img);
+        activeBoothSelection = {
+          type: "saved",
+          id: file,
+          img: img,
+          slots: detected.length > 0 ? detected : getPresetSlots("pink-hearts")
+        };
+        document.getElementById("boothShowFooter").checked = false;
+        syncBoothSlotUI();
+        renderBoothShelf();
+        renderPhotobooth();
+      };
+      img.src = url;
+    }
+
+    async function saveNewBoothFrame() {
+      const fileInput = document.getElementById("newBoothFrameFile");
+      const msg = document.getElementById("frameSaveMsg");
+      if (!rawTemplateImg) {
+        msg.className = "msg err";
+        msg.textContent = "Vui lòng chọn ảnh khung trước khi lưu.";
+        return;
+      }
+      const cutCanvas = document.getElementById("cutoutPreviewCanvas");
+      const detected = detectSlotsFromSource(cutCanvas);
+      if (detected.length === 0) {
+        msg.className = "msg err";
+        msg.textContent = "Chưa phát hiện lỗ trong suốt nào! Hãy bấm vào các ô ảnh trên hình xem trước để khoét lỗ trước khi lưu.";
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const fallbackName = file ? file.name.replace(/\.[^.]+$/, "") : ("Khung_" + detected.length + "_o");
+      const nameInput = document.getElementById("newBoothFrameName").value.trim() || fallbackName;
+      const base64 = cutCanvas.toDataURL("image/png");
+
+      const res = await fetch("/api/booth-frames", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: nameInput, imageBase64: base64 })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        msg.className = "msg ok";
+        msg.textContent = "Đã lưu khung (" + detected.length + " ô ảnh) lên web!";
+        fileInput.value = "";
+        rawTemplateImg = null;
+        document.getElementById("cutoutEditorBox").style.display = "none";
+        document.getElementById("newBoothFrameName").value = "";
+        await loadSavedBoothFrames(data.file);
+      } else {
+        msg.className = "msg err";
+        msg.textContent = data.error;
+      }
+    }
+
+    async function deleteSavedBoothFrame(ev, file) {
+      ev.stopPropagation();
+      if (!confirm("Xóa khung Photobooth này khỏi web?")) return;
+      await fetch("/api/booth-frames/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ file: file })
+      });
+      if (activeBoothSelection.type === "saved" && activeBoothSelection.id === file) {
+        activeBoothSelection = { type: "builtin", id: "pink-hearts", img: null, slots: null };
+        syncBoothSlotUI();
+      }
+      await loadSavedBoothFrames();
+      renderPhotobooth();
+    }
+
+    function downloadSampleBoothTemplate() {
+      const mode = document.getElementById("cutoutMode").value;
+      const slots = getPresetSlots(mode);
+      const temp = document.createElement("canvas");
+      temp.width = 1080;
+      temp.height = 1080;
+      const tCtx = temp.getContext("2d");
+      const grad = tCtx.createLinearGradient(0, 0, 1080, 1080);
+      grad.addColorStop(0, "#fbcfe8");
+      grad.addColorStop(1, "#e9d5ff");
+      tCtx.fillStyle = grad;
+      tCtx.fillRect(0, 0, 1080, 1080);
+      tCtx.fillStyle = "#6b21a8";
+      tCtx.font = "bold 32px system-ui";
+      tCtx.textAlign = "center";
+      tCtx.fillText("LOCKET PHOTOBOOTH (" + slots.length + " PHOTOS) ✨", 540, 1024);
+      slots.forEach(s => tCtx.clearRect(s.x, s.y, s.w, s.h));
+
+      const a = document.createElement("a");
+      a.href = temp.toDataURL("image/png");
+      a.download = "khung_mau_photobooth_" + slots.length + "_o_1080x1080.png";
+      a.click();
+    }
+
+    async function startBoothCamera() {
+      try {
+        if (!boothStream) {
+          boothStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        }
+        const vid = document.getElementById("boothCamVideo");
+        vid.srcObject = boothStream;
+        vid.style.display = "block";
+        document.getElementById("boothCamHint").style.display = "none";
+      } catch (err) {
+        alert("Không mở được camera: " + err.message);
+      }
+    }
+
+    function captureBoothFrameFromVideo() {
+      const vid = document.getElementById("boothCamVideo");
+      if (!vid.videoWidth) return null;
+      const temp = document.createElement("canvas");
+      temp.width = vid.videoWidth;
+      temp.height = vid.videoHeight;
+      const tCtx = temp.getContext("2d");
+      tCtx.translate(temp.width, 0);
+      tCtx.scale(-1, 1);
+      tCtx.drawImage(vid, 0, 0);
+      const flash = document.getElementById("boothFlash");
+      flash.style.opacity = "0.9";
+      setTimeout(() => { flash.style.opacity = "0"; }, 140);
+      const img = new Image();
+      img.onload = () => renderPhotobooth();
+      img.src = temp.toDataURL("image/jpeg", 0.94);
+      return img;
+    }
+
+    async function snapSingleBoothShot() {
+      const total = getCurrentBoothSlots().length;
+      if (!boothStream) await startBoothCamera();
+      const img = captureBoothFrameFromVideo();
+      if (!img) return;
+      if (boothShots.length >= total) boothShots = [];
+      boothShots.push(img);
+      document.getElementById("boothSlotCount").textContent = String(boothShots.length);
+      renderPhotobooth();
+    }
+
+    async function autoCaptureAll() {
+      if (boothAutoRunning) return;
+      const total = getCurrentBoothSlots().length;
+      if (!boothStream) await startBoothCamera();
+      boothShots = [];
+      document.getElementById("boothSlotCount").textContent = "0";
+      renderPhotobooth();
+      boothAutoRunning = true;
+      const cd = document.getElementById("boothCountdown");
+      cd.style.display = "flex";
+      for (let shot = 1; shot <= total; shot++) {
+        if (!boothAutoRunning) break;
+        for (let sec = 3; sec >= 1; sec--) {
+          if (!boothAutoRunning) break;
+          cd.textContent = sec;
+          await new Promise(r => setTimeout(r, 900));
+        }
+        if (!boothAutoRunning) break;
+        cd.textContent = "📸";
+        const img = captureBoothFrameFromVideo();
+        if (img) {
+          boothShots.push(img);
+          document.getElementById("boothSlotCount").textContent = String(boothShots.length);
+        }
+        await new Promise(r => setTimeout(r, 450));
+      }
+      cd.style.display = "none";
+      boothAutoRunning = false;
+      renderPhotobooth();
+    }
+
+    function resetBoothShots() {
+      boothAutoRunning = false;
+      document.getElementById("boothCountdown").style.display = "none";
+      boothShots = [];
+      document.getElementById("boothSlotCount").textContent = "0";
+      renderPhotobooth();
+    }
+
+    async function loadBoothFromFiles(input) {
+      const total = getCurrentBoothSlots().length;
+      const files = Array.from(input.files).slice(0, total);
+      if (files.length === 0) return;
+      boothShots = await Promise.all(files.map(f => new Promise(res => {
+        const r = new FileReader();
+        r.onload = () => { const im = new Image(); im.onload = () => res(im); im.src = r.result; };
+        r.readAsDataURL(f);
+      })));
+      document.getElementById("boothSlotCount").textContent = String(boothShots.length);
+      renderPhotobooth();
+    }
+
+    function renderPhotobooth() {
+      currentVideoBase64 = "";
+      document.getElementById("previewVideo").style.display = "none";
+      canvas.style.display = "block";
+      const filter = document.getElementById("boothFilter").value;
+      const footerText = document.getElementById("boothFooter").value;
+      const showFooter = document.getElementById("boothShowFooter").checked;
+      const isSavedPng = activeBoothSelection.type === "saved" && activeBoothSelection.img;
+      const theme = activeBoothSelection.id;
+
+      ctx.clearRect(0, 0, 1080, 1080);
+      let textColor = "#1e1b4b", slotBorder = "#ffffff", emptySlotBg = "#f3f4f6";
+
+      if (isSavedPng) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, 1080, 1080);
+      } else if (theme === "2-vibe") {
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+        grad.addColorStop(0, "#fef3c7");
+        grad.addColorStop(1, "#fde68a");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1080);
+        textColor = "#92400e";
+        emptySlotBg = "rgba(255,255,255,0.65)";
+      } else if (theme === "3-strip") {
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+        grad.addColorStop(0, "#dcfce7");
+        grad.addColorStop(1, "#a7f3d0");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1080);
+        textColor = "#065f46";
+        emptySlotBg = "rgba(255,255,255,0.65)";
+      } else if (theme === "pink-hearts") {
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+        grad.addColorStop(0, "#fbcfe8");
+        grad.addColorStop(1, "#f9a8d4");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1080);
+        textColor = "#9d174d";
+        emptySlotBg = "rgba(255,255,255,0.6)";
+      } else if (theme === "film-strip") {
+        ctx.fillStyle = "#111113";
+        ctx.fillRect(0, 0, 1080, 1080);
+        textColor = "#f4f4f5";
+        slotBorder = "#27272a";
+        emptySlotBg = "#1f1f23";
+        ctx.fillStyle = "#e4e4e7";
+        for (let y = 35; y < 1040; y += 56) {
+          ctx.beginPath(); ctx.roundRect(14, y, 22, 32, 5); ctx.fill();
+          ctx.beginPath(); ctx.roundRect(1044, y, 22, 32, 5); ctx.fill();
+        }
+      } else if (theme === "5-collage") {
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+        grad.addColorStop(0, "#ede9fe");
+        grad.addColorStop(1, "#fce7f3");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1080);
+        textColor = "#5b21b6";
+        emptySlotBg = "rgba(255,255,255,0.65)";
+      } else {
+        const grad = ctx.createLinearGradient(0, 0, 1080, 1080);
+        grad.addColorStop(0, "#e0f2fe");
+        grad.addColorStop(1, "#e0e7ff");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1080);
+        textColor = "#1e3a8a";
+        emptySlotBg = "rgba(255,255,255,0.65)";
+      }
+
+      const slots = getCurrentBoothSlots();
+      slots.forEach((s, idx) => {
+        const dx = isSavedPng ? Math.max(0, s.x - 4) : s.x;
+        const dy = isSavedPng ? Math.max(0, s.y - 4) : s.y;
+        const dw = isSavedPng ? Math.min(1080 - dx, s.w + 8) : s.w;
+        const dh = isSavedPng ? Math.min(1080 - dy, s.h + 8) : s.h;
+
+        if (!isSavedPng) {
+          ctx.fillStyle = slotBorder;
+          ctx.beginPath();
+          ctx.roundRect(s.x - 7, s.y - 7, s.w + 14, s.h + 14, 20);
+          ctx.fill();
+        }
+        const img = boothShots[idx];
+        ctx.save();
+        if (!isSavedPng) {
+          ctx.beginPath();
+          ctx.roundRect(s.x, s.y, s.w, s.h, 15);
+          ctx.clip();
+        }
+        if (img && img.complete && img.naturalWidth > 0) {
+          ctx.filter = filter;
+          const targetRatio = dw / dh;
+          const imgRatio = img.naturalWidth / img.naturalHeight;
+          let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+          if (imgRatio > targetRatio) {
+            sw = img.naturalHeight * targetRatio;
+            sx = (img.naturalWidth - sw) / 2;
+          } else {
+            sh = img.naturalWidth / targetRatio;
+            sy = (img.naturalHeight - sh) / 2;
+          }
+          ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+          ctx.filter = "none";
+        } else {
+          ctx.fillStyle = emptySlotBg;
+          ctx.fillRect(dx, dy, dw, dh);
+          ctx.fillStyle = textColor;
+          ctx.font = "bold 26px system-ui";
+          ctx.textAlign = "center";
+          ctx.fillText("Ô #" + (idx + 1), s.x + s.w / 2, s.y + s.h / 2 + 10);
+        }
+        ctx.restore();
+      });
+
+      if (isSavedPng) ctx.drawImage(activeBoothSelection.img, 0, 0, 1080, 1080);
+
+      if (showFooter) {
+        const today = new Date().toLocaleDateString("vi-VN");
+        ctx.fillStyle = textColor;
+        ctx.font = "bold 32px system-ui";
+        ctx.textAlign = "center";
+        ctx.fillText(footerText + "  •  " + today, 540, 1024);
+      }
+    }
+
+    function toggleRecipients() {
+      const mode = document.querySelector('input[name="audience"]:checked').value;
+      document.getElementById("recipientBox").style.display = mode === "custom" ? "block" : "none";
+    }
+
+    const drawPad = document.getElementById("drawPad");
+    const dCtx = drawPad.getContext("2d");
+    let drawing = false;
+    function clearDrawCanvas() {
+      dCtx.fillStyle = document.getElementById("noteBg").value;
+      dCtx.fillRect(0, 0, 420, 420);
+    }
+    clearDrawCanvas();
+    drawPad.addEventListener("mousedown", () => { drawing = true; });
+    drawPad.addEventListener("mouseup", () => { drawing = false; dCtx.beginPath(); });
+    drawPad.addEventListener("mousemove", e => {
+      if (!drawing) return;
+      const rect = drawPad.getBoundingClientRect();
+      dCtx.lineWidth = 6;
+      dCtx.lineCap = "round";
+      dCtx.strokeStyle = document.getElementById("brushColor").value;
+      dCtx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      dCtx.stroke();
+      dCtx.beginPath();
+      dCtx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    });
+    function sendDrawingToPreview() {
+      currentVideoBase64 = "";
+      document.getElementById("previewVideo").style.display = "none";
+      canvas.style.display = "block";
+      const img = new Image();
+      img.onload = () => { currentImg = img; renderCanvas(); };
+      img.src = drawPad.toDataURL("image/png");
+    }
+
+    function buildPostPayload() {
+      const mode = document.querySelector('input[name="audience"]:checked').value;
+      return {
+        imageBase64: currentVideoBase64 ? "" : canvas.toDataURL("image/jpeg", 0.92),
+        videoBase64: currentVideoBase64,
+        caption: document.getElementById("captionInput").value,
+        icon: document.getElementById("iconInput").value,
+        colors: [document.getElementById("gradStart").value, document.getElementById("gradEnd").value],
+        noteTypeKey: selectedNoteTypeKey,
+        isPrivate: mode === "private",
+        recipients: mode === "custom" ? Array.from(selectedRecipients) : null
+      };
+    }
+
+    async function publishMoment() {
+      const activeBooth = document.getElementById("tab-booth").classList.contains("active");
+      const msg = document.getElementById(activeBooth ? "boothPostMsg" : "postMsg");
+      msg.className = "msg ok";
+      msg.textContent = "Đang xử lý và tải khoảnh khắc lên máy chủ Locket...";
+      const res = await fetch("/api/post", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildPostPayload())
+      });
+      const data = await res.json();
+      if (data.ok) {
+        msg.className = "msg ok";
+        msg.textContent = "Đăng thành công lên Locket! Mã bài: " + data.id;
+      } else {
+        msg.className = "msg err";
+        msg.textContent = data.error;
+      }
+    }
+
+    function addSchedule() {
+      const timeVal = document.getElementById("scheduleTime").value;
+      if (!timeVal) return alert("Vui lòng chọn thời gian hẹn giờ.");
+      const target = new Date(timeVal).getTime();
+      if (target <= Date.now()) return alert("Thời gian hẹn phải ở trong tương lai.");
+      const payload = buildPostPayload();
+      const item = { id: Date.now(), time: timeVal, caption: payload.caption, done: false, canceled: false };
+      item.timer = setTimeout(async () => {
+        if (item.canceled) return;
+        await fetch("/api/post", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        item.done = true;
+        renderSchedules();
+      }, target - Date.now());
+      schedules.push(item);
+      renderSchedules();
+    }
+
+    function cancelSchedule(id) {
+      const it = schedules.find(x => x.id === id);
+      if (it) { clearTimeout(it.timer); it.canceled = true; renderSchedules(); }
+    }
+
+    function renderSchedules() {
+      document.getElementById("queueList").innerHTML = schedules.map(s => {
+        const status = s.canceled ? "❌ Đã hủy" : (s.done ? "✅ Đã đăng" : '<button class="mini-btn" onclick="cancelSchedule(' + s.id + ')">Hủy</button>');
+        return '<div style="display:flex; justify-content:space-between; padding:8px; border:1px solid #e5e7eb; border-radius:8px; margin-bottom:6px;">' +
+          '<span>⏰ <strong>' + s.time.replace("T", " ") + '</strong> — "' + (s.caption || "Không lời nhắn") + '"</span>' +
+          '<span>' + status + '</span></div>';
+      }).join("");
+    }
+
+    async function loadFeed(type) {
+      const box = document.getElementById("feedContainer");
+      box.innerHTML = "Đang tải dữ liệu từ Locket...";
+      const url = type === "mine" ? "/api/my-moments" : "/api/feed";
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.ok) { box.innerHTML = '<div style="color:#991b1b;">' + data.error + '</div>'; return; }
+      const raw = type === "mine" ? data.data : data.feed;
+      const items = Array.isArray(raw) ? raw : (raw && (raw.moments || raw.data) || []);
+      if (items.length === 0) { box.innerHTML = "Chưa có bài đăng nào."; return; }
+      box.innerHTML = items.slice(0, 12).map(m => {
+        const mid = m.canonical_uid || m.uid || m.id || "";
+        const owner = m.user || m.user_uid || "";
+        const delBtn = type === "mine" ? '<button class="mini-btn" style="color:#dc2626;" onclick="deleteMoment(\'' + mid + '\')">🗑️ Xóa</button>' : "";
+        return '<div class="feed-item"><img src="' + (m.thumbnail_url || m.image_url || "") + '" />' +
+          '<div style="padding:8px;"><strong>' + (m.caption || "(Không chú thích)") + '</strong></div>' +
+          '<div class="feed-actions">' +
+          '<button class="mini-btn" onclick="reactMoment(\'' + mid + '\', \'❤️\')">❤️</button>' +
+          '<button class="mini-btn" onclick="reactMoment(\'' + mid + '\', \'🔥\')">🔥</button>' +
+          '<button class="mini-btn" onclick="commentMoment(\'' + mid + '\', \'' + owner + '\')">💬 Bình luận</button>' +
+          '<button class="mini-btn" onclick="checkViews(\'' + mid + '\')">👁️ Lượt xem</button>' + delBtn +
+          '</div></div>';
+      }).join("");
+    }
+
+    async function reactMoment(momentUid, emoji) {
+      const res = await fetch("/api/moment/react", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ momentUid: momentUid, emoji: emoji })
+      });
+      const data = await res.json();
+      alert(data.ok ? ("Đã thả " + emoji + "!") : data.error);
+    }
+
+    async function commentMoment(momentUid, friendUid) {
+      const text = prompt("Nhập nội dung bình luận gửi tới bạn bè:");
+      if (!text) return;
+      const res = await fetch("/api/moment/comment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ momentUid: momentUid, friendUid: friendUid, text: text })
+      });
+      const data = await res.json();
+      alert(data.ok ? "Đã gửi bình luận!" : data.error);
+    }
+
+    async function checkViews(momentUid) {
+      const res = await fetch("/api/moment/views", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ momentUid: momentUid })
+      });
+      const data = await res.json();
+      if (!data.ok) return alert(data.error);
+      alert(["Dữ liệu lượt xem:", JSON.stringify(data.views, null, 2)].join(String.fromCharCode(10)));
+    }
+
+    async function deleteMoment(momentUid) {
+      if (!confirm("Bạn chắc chắn muốn xóa khoảnh khắc này?")) return;
+      const res = await fetch("/api/moment/delete", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ momentUid: momentUid })
+      });
+      const data = await res.json();
+      if (data.ok) loadFeed("mine"); else alert(data.error);
+    }
+
+    async function loadFriends() {
+      const res = await fetch("/api/friends");
+      const data = await res.json();
+      if (!data.ok) return;
+      friendsCache = Array.isArray(data.friends) ? data.friends : (data.friends && data.friends.friends || []);
+
+      document.getElementById("recipientChips").innerHTML = friendsCache.map(f => {
+        const uid = f.uid || f.id;
+        const name = ((f.first_name || "") + " " + (f.last_name || "")).trim() || f.username || uid;
+        return '<span class="chip" onclick="toggleChip(this, \'' + uid + '\')">' + name + '</span>';
+      }).join("") || "Chưa có danh sách bạn bè.";
+
+      document.getElementById("friendsListBox").innerHTML = friendsCache.map(f => {
+        const uid = f.uid || f.id;
+        const name = ((f.first_name || "") + " " + (f.last_name || "")).trim() || "Bạn bè";
+        return '<div class="friend-row"><div><strong>' + name + '</strong> (@' + (f.username || uid.slice(0, 8)) + ')</div>' +
+          '<div style="display:flex; gap:5px;">' +
+          '<button class="mini-btn" onclick="friendAction(\'remove\', \'' + uid + '\')">Xóa bạn</button>' +
+          '<button class="mini-btn" style="color:#dc2626;" onclick="friendAction(\'block\', \'' + uid + '\')">Chặn</button>' +
+          '</div></div>';
+      }).join("") || '<div style="padding:10px;">Danh sách trống.</div>';
+    }
+
+    function toggleChip(el, uid) {
+      if (selectedRecipients.has(uid)) { selectedRecipients.delete(uid); el.classList.remove("selected"); }
+      else { selectedRecipients.add(uid); el.classList.add("selected"); }
+    }
+
+    async function addFriend() {
+      const username = document.getElementById("addFriendUser").value.trim();
+      if (!username) return;
+      const res = await fetch("/api/friends/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: username })
+      });
+      const data = await res.json();
+      alert(data.ok ? "Đã gửi lời mời kết bạn!" : data.error);
+    }
+
+    async function friendAction(action, target) {
+      if (!confirm("Xác nhận thực hiện thao tác (" + action + ")?")) return;
+      const res = await fetch("/api/friends/" + action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ target: target })
+      });
+      const data = await res.json();
+      if (data.ok) loadFriends(); else alert(data.error);
+    }
+
+    async function updateProfile() {
+      const msg = document.getElementById("profMsg");
+      let avatarBase64 = "";
+      const file = document.getElementById("profAvatar").files[0];
+      if (file) {
+        avatarBase64 = await new Promise(res => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.readAsDataURL(file);
+        });
+      }
+      const res = await fetch("/api/profile/update", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: document.getElementById("profFirst").value.trim(),
+          lastName: document.getElementById("profLast").value.trim(),
+          birthdate: document.getElementById("profBirth").value,
+          avatarBase64: avatarBase64
+        })
+      });
+      const data = await res.json();
+      msg.className = data.ok ? "msg ok" : "msg err";
+      msg.textContent = data.ok ? "Đã cập nhật hồ sơ thành công!" : data.error;
+      if (data.ok && data.profile) applyProfileUI(data.profile, "");
+    }
+
+    initApp();
+  </script>
+
+  <script id="mobile-pwa-script">
+    (function() {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(function(){});
+      }
+
+      document.addEventListener("DOMContentLoaded", function() {
+        document.querySelectorAll('input[type="file"]').forEach(function(inp) {
+          if (!inp.getAttribute("accept")) inp.setAttribute("accept", "image/*,video/*");
+        });
+      });
+
+      const SID_KEY = "locket_device_sid_v1";
+      const SESSION_KEY = "locket_stateless_session_v1";
+      const PRESET_KEY = "locket_personal_presets_v1";
+
+      function getDeviceSid() {
+        let sid = localStorage.getItem(SID_KEY);
+        if (!sid || sid.length < 16) {
+          sid = (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)));
+          localStorage.setItem(SID_KEY, sid);
+        }
+        return sid;
+      }
+
+      function toBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function fromBase64Utf8(b64) {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function getPersonalPresets() {
+        try { return JSON.parse(localStorage.getItem(PRESET_KEY) || "[]"); } catch (e) { return []; }
+      }
+
+      function savePersonalPreset(item) {
+        if (!item || !item.text) return;
+        const list = getPersonalPresets();
+        const sig = (item.text || "").trim().toLowerCase();
+        const filtered = list.filter(x => (x.text || "").trim().toLowerCase() !== sig);
+        filtered.unshift({ ...item, key: item.key || ("custom_" + Date.now()) });
+        localStorage.setItem(PRESET_KEY, JSON.stringify(filtered));
+      }
+
+      const origFetch = window.fetch;
+      window.fetch = async function(input, init) {
+        const url = typeof input === "string" ? input : (input && input.url) || "";
+        const method = ((init && init.method) || "GET").toUpperCase();
+
+        const nextInit = Object.assign({}, init);
+        const headers = new Headers(nextInit.headers || (typeof input !== "string" && input && input.headers) || {});
+        headers.set("X-Locket-Sid", getDeviceSid());
+
+        const savedSession = localStorage.getItem(SESSION_KEY);
+        if (savedSession) {
+          try { headers.set("X-Locket-Session", toBase64Utf8(savedSession)); } catch (e) {}
+        }
+        nextInit.headers = headers;
+
+        if (url.includes("/api/presets") && method === "POST" && nextInit.body) {
+          try {
+            const payload = JSON.parse(nextInit.body);
+            savePersonalPreset(payload);
+            return new Response(JSON.stringify({ ok: true, presets: getPersonalPresets() }), {
+              status: 200,
+              headers: { "Content-Type": "application/json" }
+            });
+          } catch (e) {}
+        }
+
+        const resp = await origFetch.call(this, input, nextInit);
+
+        // Lưu hoặc xóa phiên đăng nhập ngay trên điện thoại dựa trên phản hồi từ server
+        try {
+          const updateB64 = resp.headers.get("X-Locket-Session-Update");
+          if (updateB64 === "CLEAR") {
+            localStorage.removeItem(SESSION_KEY);
+          } else if (updateB64) {
+            const decoded = fromBase64Utf8(updateB64);
+            JSON.parse(decoded);
+            localStorage.setItem(SESSION_KEY, decoded);
+          }
+        } catch (e) {}
+
+        if (url.includes("/api/status")) {
+          try {
+            const clone = resp.clone();
+            const data = await clone.json();
+            const personal = getPersonalPresets();
+            if (data && Array.isArray(data.presetsJson) && personal.length > 0) {
+              const seen = new Set();
+              const merged = [];
+              for (const it of [...personal, ...data.presetsJson]) {
+                const sig = (it.text || "").trim().toLowerCase();
+                if (!sig || seen.has(sig)) continue;
+                seen.add(sig);
+                merged.push(it);
+              }
+              data.presetsJson = merged;
+              return new Response(JSON.stringify(data), {
+                status: resp.status,
+                headers: { "Content-Type": "application/json" }
+              });
+            }
+          } catch (e) {}
+        }
+        return resp;
+      };
+    })();
+  </script>
+
+</body>
+</html>

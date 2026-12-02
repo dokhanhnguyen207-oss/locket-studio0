@@ -1,0 +1,24 @@
+{
+  "uid": "MiEA0HLoVYd4W7iyHSulU9looov2",
+  "email": "dokhanhnguyen207@gmail.com",
+  "idToken": "eyJhbGciOiJSUzI1NiIsImtpZCI6IjgxODA1ZTc2ZmQ1ZmEyZmQ5MWMyYmIzOWU0YjdlZjA1NDY5YmRkY2UiLCJ0eXAiOiJKV1QifQ.eyJuYW1lIjoia24gLi4uLiIsInBpY3R1cmUiOiJodHRwczovL2ZpcmViYXNlc3RvcmFnZS5nb29nbGVhcGlzLmNvbTo0NDMvdjAvYi9sb2NrZXQtaW1nL28vdXNlcnMlMkZNaUVBMEhMb1ZZZDRXN2l5SFN1bFU5bG9vb3YyJTJGcHVibGljJTJGcHJvZmlsZV9waWMud2VicD9hbHQ9bWVkaWEmdG9rZW49MTU3NGE4MjUtNDMxYy00MjA4LTlkMDItOGYxZTcyNmY5ZjM4IiwiaXNzIjoiaHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGUuY29tL2xvY2tldC00MjUyYSIsImF1ZCI6ImxvY2tldC00MjUyYSIsImF1dGhfdGltZSI6MTc5NjIzNDM2MCwidXNlcl9pZCI6Ik1pRUEwSExvVllkNFc3aXlIU3VsVTlsb29vdjIiLCJzdWIiOiJNaUVBMEhMb1ZZZDRXN2l5SFN1bFU5bG9vb3YyIiwiaWF0IjoxNzk2MjM0MzYwLCJleHAiOjE3OTYyMzc5NjAsImVtYWlsIjoiZG9raGFuaG5ndXllbjIwN0BnbWFpbC5jb20iLCJlbWFpbF92ZXJpZmllZCI6dHJ1ZSwiZmlyZWJhc2UiOnsiaWRlbnRpdGllcyI6eyJlbWFpbCI6WyJkb2toYW5obmd1eWVuMjA3QGdtYWlsLmNvbSJdfSwic2lnbl9pbl9wcm92aWRlciI6InBhc3N3b3JkIn19.xNWp0Z2HBZg2qrD9qDqgokc5Ha_-9ZZt1IY3MWUAtv0x2zUdvYzdYoDs9Rwug19zOBy5DL5Cibl3ZB9DJUHJwwpKm-QJrvMmp_8krqq-BLNslWtGZ0BPxR8vBmXuusqKDjKVrwAzL64dVv167nQnXZ2OMvNRRuA0Vd4hIpGy13wu9mKAixsIFXtbTejOQZQa3Ws4wjcxj27mfZ5aylcJHsTmxpdIB6AAV8t5ybMgz0h38khJSQ-fK_oyRtoKd6wJ__7c7LhJBUYOEpS6DzHLxmaam6p4pt3ImXrrimYhXPYiXGU_WSvOPu6jWxHtT7aBoWr_GTiD4jSdc_QYxYoMtA",
+  "refreshToken": "AMf-vBwGTWvfJMHq3YP91YItSRUiX2tNcnvS1v2XeukYPvuh4GRaO6MI_4ehtjvtluOLG_tM7kylGnfy-GlYmE6Uh_6KfcK30ywnJprZ0plrERmOj3vmilfC0l55hP36fHtG_z57HGl_tsDfFSAKD2879dXlXIwpTIbVGhRhjsebqy7o1fk2Sq6qDhafitacpLVq4tzB0VOdXcRPIgcR9YySrYrqNw8PWLEAraq99CXWRXNzLnMVoV8",
+  "expiresAt": 1796237960625,
+  "device": {
+    "auto_emulate": true,
+    "installation_id": "640178e5828c45e59e3924",
+    "bundle_id": "com.locket.Locket",
+    "app_version": "2.68.0",
+    "build_number": "2523",
+    "model_info": {
+      "name": "iPhone 15 Pro Max",
+      "model": "iPhone16,2",
+      "hw": "hw/iPhone16,2",
+      "ios": "18.1.0"
+    },
+    "custom_user_agent": null,
+    "custom_analytics": null,
+    "appcheck_token": null,
+    "instance_id_token": null
+  }
+}
